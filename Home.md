@@ -1,3 +1,18 @@
+#Table of Contents#
+**This Page**<Br>
+**[Mod Description](#mod-description)**<Br>
+**[Reasons](#reasons)**<Br>
+**[Main Features](#main-features)**<Br>
+**[Mod Content](#mod-content)**<Br>
+**[Support Mod](#support-mod)**<Br>
+**DeviousFramework API**<Br>
+**[API General](DeviousFramework-API#api-general-functions)**<Br>
+**[API Master](DeviousFramework-API#api-master-functions)**<Br>
+**[API Player Status](DeviousFramework-API#api-player-status-functions)**<Br>
+**[API Nearby Actors](DeviousFramework-API#api-nearby-actor-functions)**<Br>
+**[API Leash](DeviousFramework-API#api-leash-functions)**<Br>
+**[API Outgoing Events](DeviousFramework-API#api-outgoing-events)**<Br>
+
 #Mod Description#
 This mod is intended to support other mods that want to make use of devious devices and help them co-ordinate between each other.
 Additionally it is intended to help mod developers understand good processes for developing mods and writing papyrus scripts.
