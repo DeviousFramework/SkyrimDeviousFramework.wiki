@@ -1,7 +1,7 @@
 #Samples: General#
 ##Accessing Quest Scripts##
 A lot of places will tell you to setup a quest property of type <Code>dfwDeviousFramework</Code> and give it a name, 
-e.g. <Code>_qDfw</Code>. When selecting a value only the Devious Framework quest will be available for selection. Once this is done any of the interfaces from this mod can be accessed in the following way: <Code>_Dfw.GetMaster(_Dfw.MD_CLOSE)</Code><Br>
+e.g. <Code>_qDfw</Code>. When selecting a value only the Devious Framework quest will be available for selection. Once this is done any of the interfaces from this mod can be accessed in the following way: <Code>_qDfw.GetMaster(_qDfw.MD_CLOSE)</Code><Br>
 This method has some benefits and some drawbacks. If you do not know what you are doing this is the best way to access the framework.<Br>
 However, doing so creates a dependency on the Devious Framework mod.<Br>
 To access this API while reducing dependency issues use the following:<Br>
@@ -16,7 +16,7 @@ Function UpdateScript()
 EndFunction
 
 Function SomeFunction()
-   Actor aCurrentMaster = _Dfw.GetMaster(_Dfw.MD_CLOSE)
+   Actor aCurrentMaster = _qDfw.GetMaster(_qDfw.MD_CLOSE)
    ... Do something ...
 EndFunction
 </Pre>
