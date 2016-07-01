@@ -82,7 +82,8 @@ If your script registers for an <Code>OnUpdate()</Code> event it can check the v
 ##GetModVersion()##
 <Pre>
 Function SomeFunction()
-   Debug.Notification("The Devious Framework mod is version: " + _qDfw.GetModVersion())
+   Debug.Notification("The Devious Framework mod is version: " + \
+                      _qDfw.GetModVersion())
 EndFunction
 </Pre>
 
@@ -103,7 +104,8 @@ EndFunction
 Function SomeFunction()
    If (!_qDfw.IsPlayerCriticallyBusy(False))
       ; Do something only if the player is not in a scene.
-      ; This will happen even if the player is in bleedout since bIncludeBleedout is False.
+      ; This will happen even if the player is in bleedout since bIncludeBleedout is
+      ; False.
       ...
    EndIf
 EndFunction
@@ -113,7 +115,8 @@ EndFunction
 <Pre>
 Function EnslavePlayer(Actor aNewMaster)
    If (_qDfw.IsAllowed(_qDfw.AP_ENSLAVE))
-      If (SUCCESS &lt;= _qDfw.SetMaster(aNewMaster, "MyMod", _qDfw.AP_ALL - _qDfw.AP_ENSLAVE))
+      If (SUCCESS &lt;= _qDfw.SetMaster(aNewMaster, "MyMod", _qDfw.AP_ALL - \
+                                                             _qDfw.AP_ENSLAVE))
          ; Block the player's stat regeneration while she is enslaved.
          _qDfw.BlockHealthRegen()
          _qDfw.BlockMagicaRegen()
@@ -162,7 +165,7 @@ Function Safeword()
       ...
    EndIf
 
-   ; The MD_ANY feature is not supported yet so we need to clean up distant masters separately.
+   ; MD_ANY feature is not supported yet so we need to clean up distant masters too.
    If ("MyMod" == _qDfw.GetMasterMod(_qDfw.MD_DISTANT))
       Actor aMaster = _qDfw.GetMaster(_qDfw.MD_DISTANT)
       _qDfw.ClearMaster(aMaster)
@@ -177,7 +180,9 @@ EndFunction
 <Pre>
 Function EnslavePlayer(Actor aNewMaster)
    If (_qDfw.IsAllowed(_qDfw.AP_ENSLAVE))
-      If (SUCCESS &lt;= _qDfw.SetMaster(aNewMaster, "MyMod", _qDfw.AP_SEX + _qDfw.AP_RESTRAIN + _qDfw.AP_DRESSING_ALONE))
+      If (SUCCESS &lt;= _qDfw.SetMaster(aNewMaster, "MyMod", \
+                                        _qDfw.AP_SEX + _qDfw.AP_RESTRAIN + \
+                                        _qDfw.AP_DRESSING_ALONE))
          ; Block the player's stat regeneration while she is enslaved.
          _qDfw.BlockHealthRegen()
          _qDfw.BlockMagicaRegen()
