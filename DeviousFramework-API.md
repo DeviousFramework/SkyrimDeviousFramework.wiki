@@ -193,20 +193,21 @@ Updates the distance associated with the Master. For example, if a Master is kee
 aMaster: The master whose permissions are being changed.
 iPermissionMask: The actions that will now be allowed by the Master.</Pre>
 Changes the set of actions permitted by the specified Master to now allow the specified actions.<Br>
-See the [[Actor Permission Flags|DeviousFramework_API#constants-action-permissions-ap_]] for further details.
+See the [Actor Permission Flags](#constants-action-permissions-ap_) for further details.
 ##RemovePermission()##
 <Pre>RemovePermission(Actor aMaster, Int iPermissionMask)
 aMaster: The master whose permissions are being changed.
 iPermissionMask: The actions that will no longer be allowed by the Master.</Pre>
 Changes the set of actions permitted by the specified Master to no longer allow the specified actions.<Br>
-See the [[Actor Permission Flags|#constants-action-permissions-ap_]] for further details.
+See the [Actor Permission Flags](#constants-action-permissions-ap_) for further details.
 ##IsAllowed()##
 <Pre>Bool IsAllowed(Int iAction)
 iAction: The AP_ constant mask of the action(s) in question.
 Returns False if a nearby or distant Master has been registered indicating that the
               requested action is not allowed.
 Returns True if no such registration has been made.</Pre>
-If multiple actions are specified in the action mask it will return False if any of the actions are forbidden.
+If multiple actions are specified in the action mask it will return False if any of the actions are forbidden.<Br>
+See the [Actor Permission Flags](#constants-action-permissions-ap_) for further details.
 
 #API Player Status Functions#
 ##Constants: Naked Status (NS_)##
