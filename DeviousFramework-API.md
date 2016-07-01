@@ -10,8 +10,9 @@ This has always been a bit of a problem because there is only an interface to ch
 Be wary. This feature is likely to be faster than most but it may not be accurate 100% of the time.
 ##IsPlayerCriticallyBusy()##
 <Pre>Bool IsPlayerCriticallyBusy(Bool bIncludeBleedout)
-bIncludeBleedout: Optional. Default to true. If false the player will not be considered busy during the bleedout
-                  time regardless of whether other conditions are met.</Pre>
+bIncludeBleedout: Optional. Default to true. If false the player will not be
+                  considered busy during the bleedout time regardless of whether
+                  other conditions are met.</Pre>
 Note: Detecting that the player is in bleedout is a bit of a best guess right now so use with caution.
 This checks if the player is involved in something that should not be interrupted. Primarily it checks if the player is involved in any scene and it does so by checking if the player's controls are locked. This will include sex, dialog scenes, and bleedout.
 ##BlockXxxRegen()##
@@ -119,35 +120,41 @@ See the "Block" function description for further details.
 </Table>
 ##GetMaster()##
 <Pre>Actor GetMaster(Int iMasterDistance, Int iInstance)
-iMasterDistance: Optional. Default to MD_ANY. Whether a nearby or distant Master should be considered.
-                 Currently only MD_DISTANT is supported. Anything else (including the default) is
-                 considered to be MD_CLOSE.
-iInstance: Optional. Default to 1. Can be used in subsequent calls to get different Masters if the
-           function could return more than one. This parameter is not yet supported.
+iMasterDistance: Optional. Default to MD_ANY. Whether a nearby or distant Master
+                 should be considered. Currently only MD_DISTANT is supported.
+                 Anything else (including the default) is considered to be MD_CLOSE.
+iInstance: Optional. Default to 1. Can be used in subsequent calls to get different
+           Masters if the function could return more than one. This parameter is not
+           yet supported.
 Returns None if no mod has registered that the player has a Master.
 Returns the actor that has been registered as controlling the player.</Pre>
 ##GetMasterMod()##
 <Pre>String GetMasterMod(Int iMasterDistance, Int iInstance)
-iMasterDistance: Optional. Default to MD_ANY. Whether a nearby or distant Master should be considered.
-                 Currently only MD_DISTANT is supported. Anything else (including the default) is
-                 considered to be MD_CLOSE.
-iInstance: Optional. Default to 1. Can be used in subsequent calls to get different Masters if the
-           function could return more than one. This parameter is not yet supported.
+iMasterDistance: Optional. Default to MD_ANY. Whether a nearby or distant Master
+                 should be considered. Currently only MD_DISTANT is supported.
+                 Anything else (including the default) is considered to be MD_CLOSE.
+iInstance: Optional. Default to 1. Can be used in subsequent calls to get different
+           Masters if the function could return more than one. This parameter is not
+           yet supported.
 Returns "" if no mod has registered that the player has a Master.</Pre>
 Upon registering an actor as the player's Master the registering mod is required to provide a string to identify itself, "DFW" for example. This is the string returned. The purpose of this is for a mod to check if one of it's features is controlling the player.
 ##SetMaster()##
-<Pre>Int SetMaster(Actor aNewMaster, String szMod, Int iPermissions, Int iMasterDistance, Bool bOverride)
+<Pre>Int SetMaster(Actor aNewMaster, String szMod, Int iPermissions,
+                   Int iMasterDistance, Bool bOverride)
 aNewMaster: The actor who should be registered as controlling the player.
 szMod: A unique string identify which mod or feature is managing this Master.
 iPermissions: A set of actions permitted by this Master.
-iMasterDistance: Optional. Default MD_CLOSE. Whether this Master is near the player or not.
-                 Supports: MD_CLOSE and MD_DISTANT.
-bOverride: Optional. Default False.
-           Whether any previous Master should be cleared prior to registering the new Master.
+iMasterDistance: Optional. Default MD_CLOSE. Whether this Master is near the player
+                 or not. Supports: MD_CLOSE and MD_DISTANT.
+bOverride: Optional. Default False. Whether any previous Master should be cleared
+           prior to registering the new Master.
 Returns FAIL(-1) if a previous Master existed and bOverride is set to False.
-                 If this happens the registering mod should not continue controlling the player.
-Returns WARNING(1) if a previous Master existed but the new Master was successfully registered.
-Returns SUCCESS(0) if no previous Master existed and the new Master was successfully registered.</Pre>
+                 If this happens the registering mod should not continue controlling
+                 the player.
+Returns WARNING(1) if a previous Master existed but the new Master was successfully
+                   registered.
+Returns SUCCESS(0) if no previous Master existed and the new Master was successfully
+                   registered.</Pre>
 This function should be called when a mod is attempting to take control of the player. It registers a new actor as the player's Master, controlling the player. Two different types of Masters can control the player. Nearby Masters typically represent someone keeping the player on a leash or actively watching the player. Distant Masters typically represent someone who has a collar or chastity belt locked on the player but has allowed the player to wander and explore on their own.<Br>
 If bOverride is set, any existing Master will be cleared. Note that nearby Masters only clear existing nearby Masters and distant Masters only clear distant Masters.<Br>
 If a Master is cleared this way, a New Master Event will be generated to notify the old mod that their control of the player has been taken over.<Br>
@@ -157,24 +164,28 @@ If the permissions include <Code>AP_ENSLAVE</Code> enslavement by your mod may b
 ##ClearMaster()##
 <Pre>Int ClearMaster(Actor aMaster, Bool bEscaped=False)
 aMaster: The actor to be cleared as the player's Master.
-bEscaped: Whether the player has escaped or was released. This affects the ZAZ Animation Pack mod.
+bEscaped: Whether the player has escaped or was released.
+          This affects the ZAZ Animation Pack mod.
 Returns WARNING(1) if the actor is not registered as the player's Master.
-Returns SUCCESS(0) if the actor was registered as the player's Master and has been cleared.</Pre>
+Returns SUCCESS(0) if the actor was registered as the player's Master and has been
+                   cleared.</Pre>
 Clears the specified actor indicating he is no longer controlling the player. The actor must be specified to help prevent mods from clearing Masters registered by other mods without authorization.<Br>
 Note: No event is generated when a Master is cleared this way.<Br>
 ##ChangeMasterDistance()##
 <Pre>Int ChangeMasterDistance(Actor aMaster, Bool bMoveToDistant, Bool bOverride)
 aMaster: The Master who is being changed.
-bMoveToDistant: Optional. Default True. Whether the Master should now be considered Distant.
-                Will be considered close otherwise.
-bOverride: Optional. Default False. Whether any previous Master should be cleared prior to moving the
-           new Master.
-Returns FAIL(-1) if the specified Master is not registered at the proper distance to be moved.
-                 E.g. if the Master is not registered as nearby we cannot move him to a distant Master.
-Returns FAIL(-1) if a previous Master existed at the specified distance and bOverride is set to False.
+bMoveToDistant: Optional. Default True. Whether the Master should now be considered
+                Distant. Will be considered close otherwise.
+bOverride: Optional. Default False. Whether any previous Master should be cleared
+           prior to moving the new Master.
+Returns FAIL(-1) if the specified Master is not registered at the proper distance
+                 to be moved. E.g. if the Master is not registered as nearby we
+                 cannot move him to a distant Master.
+Returns FAIL(-1) if a previous Master existed at the specified distance and bOverride
+                 is set to False.
 Returns WARNING(1) if the Master is already registered at the specified distance.
-Returns WARNING(1) if a previous Master existed at the specified distance but the new Master was
-                   successfully registered.
+Returns WARNING(1) if a previous Master existed at the specified distance but the new
+                   Master was successfully registered.
 Returns SUCCESS(0) if the Master can be moved to the new distance.</Pre>
 Updates the distance associated with the Master. For example, if a Master is keeping the player on a leash (a nearby Master) and he unlocks the leash allowing the player to wander off and explore (a distant Master) the Master should be changed from nearby to distant.
 ##AddPermission()##
@@ -192,8 +203,8 @@ See the [[Actor Permission Flags|#constants-action-permissions-ap_]] for further
 ##IsAllowed()##
 <Pre>Bool IsAllowed(Int iAction)
 iAction: The AP_ constant mask of the action(s) in question.
-Returns False if a nearby or distant Master has been registered indicating that the requested action
-              is not allowed.
+Returns False if a nearby or distant Master has been registered indicating that the
+              requested action is not allowed.
 Returns True if no such registration has been made.</Pre>
 If multiple actions are specified in the action mask it will return False if any of the actions are forbidden.
 
@@ -258,10 +269,12 @@ The following web page is a good instruction manual for how to change the body s
 <http://wiki.tesnexus.com/index.php/Skyrim_bodyparts_number>
 ##IsPlayerBound()##
 <Pre>Bool IsPlayerBound(Bool bIncludeHidden, Bool bOnlyLocked)
-bIncludeHidden: Optional. Default False. Whether or not to include restraints covered by clothing.
-bOnlyLocked: Optional. Default False. Whether or not to exclude restraints that are not locked.
-             Not yet supported.
-Returns True if the player is wearing restraints that match the specified conditions. False otherwise.</Pre>
+bIncludeHidden: Optional. Default False. Whether or not to include restraints covered
+                by clothing.
+bOnlyLocked: Optional. Default False. Whether or not to exclude restraints that are
+             not locked. Not yet supported.
+Returns True if the player is wearing restraints that match the specified conditions.
+              False otherwise.</Pre>
 Note: Keeping track of what restraints are worn and/or hidden is not 100% yet. Some improvements and much testing are still needed.<Br>
 Trigger Keywords: All keywords from the individual functions below + zad_DeviousArmCuffs, zad_DeviousGloves, zad_DeviousPiercingsVaginal, zad_DeviousBlindfold, zad_DeviousHood, zbfWornBlindfold, zbfWornHood, zad_DeviousBra, zbfWornBra, zad_DeviousClamps, zad_DeviousPiercingsNipple, zad_DeviousCorset, zad_DeviousHarness, zbfWornWrist (without the movement restrictions of a hobble), zad_DeviousLegCuffs (without the movement restrictions of a hobble), zad_DeviousSuit<Br>
 Hidden by chest coverings: Chastity Bra, Nipple Clamps, Nipple Piercings<Br>
@@ -289,7 +302,7 @@ Are the player's feet locked in such a way as to be restrictive? Simply wearing 
 Trigger Keywords: zad_DeviousBoots, zbfWornWrist (with zbfEffectNoMove or zbfEffectSlowMove), zad_DeviousLegCuffs (with zbfEffectNoMove or zbfEffectNoSprint or zbfEffectSlowMove)
 ##GetVulnerability()##
 <Pre>Int GetVulnerability(Actor aActor)
-aActor: Option. Default player. Only checking vulnerability of the player is supported.
+aActor: Option. Default player. Only vulnerability for the player is supported.
 Returns a value (0 - 100) of how vulnerable the player is.</Pre>
 This is determined by adding a vulnerability for a number of individual items based on how much they are configured in the MCM menu.<Br>
 Naked/Partially Covered, Collared, Arms Locked, Gagged, Other Restraints, Leashed, Night Time<Br>
@@ -367,12 +380,15 @@ Or this actor is wearing a Collar, Corset, Harness, Arm Binder, Yoke, or Bondage
    </Tr>
 </Table>
 ##GetNearbyActorList()##
-<Pre>Form[] GetNearbyActorList(Float fMaxDistance, Int iIncludeFlags, Int iExcludeFlags)
-fMaxDistance: Optional. Default 0-Any Distance. The maximum distance from the player to get actors for.
-              Note distance is already limited by the nearby actor list which has an MCM configurable
-              scan radius.
-iIncludeFlags: Optional. Default 0-All Flags. Only return actors whose AF_ flags match these.
-iIncludeFlags: Optional. Default 0-No Flags. Only return actors whose AF_ flags do not match these.</Pre>
+<Pre>Form[] GetNearbyActorList(Float fMaxDistance, Int iIncludeFlags,
+                               Int iExcludeFlags)
+fMaxDistance: Optional. Default 0-Any Distance. The maximum distance from the player
+              to get actors for. Note distance is already limited by the nearby actor
+              list which has an MCM configurable scan radius.
+iIncludeFlags: Optional. Default 0-All Flags.
+               Only return actors whose AF_ flags match these.
+iIncludeFlags: Optional. Default 0-No Flags.
+               Only return actors whose AF_ flags do not match these.</Pre>
 This returns an array of forms, each of which is an actor in the nearby actors list whose flags match the specified conditions.
 ##GetNearbyActorFlags()##
 <Pre>Int[] GetNearbyActorFlags()</Pre>
@@ -381,19 +397,23 @@ For any call to get a nearby actor list the set of flags for all actors returned
 Warning: There can easily be a race condition where another mod makes a call to get a nearby actor list before your mod gets a chance to get the nearby actor flags. This mechanism needs to be improved. For now, at least make sure the two lists are the same size.
 ##GetRandomActor()##
 <Pre>Actor GetRandomActor(Float fMaxDistance, Int iIncludeFlags, Int iExcludeFlags)
-fMaxDistance: Optional. Default 0-Any Distance. The maximum distance from the player to get actors for.
-              Note distance is already limited by the nearby actor list which has an MCM configurable
-              scan radius.
-iIncludeFlags: Optional. Default 0-All Flags. Only return actors whose AF_ flags match these.
-iIncludeFlags: Optional. Default 0-No Flags. Only return actors whose AF_ flags do not match these.</Pre>
+fMaxDistance: Optional. Default 0-Any Distance. The maximum distance from the player
+              to get actors for. Note distance is already limited by the nearby actor
+              list which has an MCM configurable scan radius.
+iIncludeFlags: Optional. Default 0-All Flags.
+               Only return actors whose AF_ flags match these.
+iIncludeFlags: Optional. Default 0-No Flags.
+               Only return actors whose AF_ flags do not match these.</Pre>
 Return a random actor from the nearby actor list whose flags match the specified conditions.
 ##GetNearestActor()##
 <Pre>Actor GetNearestActor(Float fMaxDistance, Int iIncludeFlags, Int iExcludeFlags)
-fMaxDistance: Optional. Default 0-Any Distance. The maximum distance from the player to get actors for.
-              Note distance is already limited by the nearby actor list which has an MCM configurable
-              scan radius.
-iIncludeFlags: Optional. Default 0-All Flags. Only return actors whose AF_ flags match these.
-iIncludeFlags: Optional. Default 0-No Flags. Only return actors whose AF_ flags do not match these.</Pre>
+fMaxDistance: Optional. Default 0-Any Distance. The maximum distance from the player
+              to get actors for. Note distance is already limited by the nearby actor
+              list which has an MCM configurable scan radius.
+iIncludeFlags: Optional. Default 0-All Flags.
+               Only return actors whose AF_ flags match these.
+iIncludeFlags: Optional. Default 0-No Flags.
+               Only return actors whose AF_ flags do not match these.</Pre>
 Return the actor from the nearby actor list who is nearest to the player and whose flags match the specified conditions.
 
 #API Leash Functions#
@@ -405,7 +425,7 @@ Starts the Devious Framework leash feature keeping the player leashed to the spe
 If being leashed to a nearby actor the actor should probably be registered as the player's Master prior to doing so.
 ##SetLeashLength()##
 <Pre>SetLeashLength(Int iLength)
-iLength: The distance the player can move from the leash target before she is jerked back.</Pre>
+iLength: The distance the player can move before she is jerked back.</Pre>
 Sets the distance the player can move from the leash target before she is jerked back.
 ##YankLeash()##
 <Pre>YankLeash()</Pre>
