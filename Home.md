@@ -12,6 +12,13 @@
 **[API Nearby Actors](DeviousFramework-API#api-nearby-actor-functions)**<Br>
 **[API Leash](DeviousFramework-API#api-leash-functions)**<Br>
 **[API Outgoing Events](DeviousFramework-API#api-outgoing-events)**<Br>
+**DeviousFramework Code Samples**<Br>
+**[Code Samples: General](DeviousFramework-Samples#samples-general)**<Br>
+**[Code Samples: Master](DeviousFramework-Samples#samples-masters)**<Br>
+**[Code Samples: Player Status](DeviousFramework-Samples#samples-player-status)**<Br>
+**[Code Samples: Nearby Actors](DeviousFramework-Samples#samples-nearby-actors)**<Br>
+**[Code Samples: Leash](DeviousFramework-Samples#samples-leash)**<Br>
+**[Code Samples: Outgoing Events](DeviousFramework-Samples#samples-outgoing-events)**<Br>
 
 #Mod Description#
 This mod is intended to support other mods that want to make use of devious devices and help them co-ordinate between each other.
