@@ -19,6 +19,8 @@
 **[Code Samples: Nearby Actors](DeviousFramework-Samples#samples-nearby-actors)**<Br>
 **[Code Samples: Leash](DeviousFramework-Samples#samples-leash)**<Br>
 **[Code Samples: Outgoing Events](DeviousFramework-Samples#samples-outgoing-events)**<Br>
+**Things I Learned**<Br>
+**[Things I Learned: Threadding and Mutexes](Things-I-Learned#threading-and-mutexes)**<Br>
 
 #Mod Description#
 This mod is intended to support other mods that want to make use of devious devices and help them co-ordinate between each other.
