@@ -32,7 +32,7 @@ Int Function iMutexCreate(String szName, Int iTimeoutMs=1000)
    ; AddXxxToArray() can unlock the thread allowing this function to run again.
    If (MutexLock(0, iTimeoutMs))
       iIndex = _aszMutexName.Find(szName)
-      If (0 <= iIndex)
+      If (0 &lt;= iIndex)
          ; This mutex already exists clear it.
          _aiMutex[iIndex] = 0
       Else
@@ -51,16 +51,16 @@ EndFunction
 
 Bool Function MutexLock(Int iMutex, Int iTimeoutMs=1000)
    ; If this is not a valid mutex return a failure.
-   If ((0 > iMutex) || (_iMutexNext <= iMutex))
+   If ((0 &gt; iMutex) || (_iMutexNext &lt;= iMutex))
       Return False
    EndIf
 
    Bool bUseTimeout = (iTimeoutMs As Bool)
-   While (0 < _aiMutex[iMutex])
+   While (0 &lt; _aiMutex[iMutex])
       Utility.Wait(0.1)
       If (bUseTimeout)
          iTimeoutMs -= 100
-         If (0 >= iTimeoutMs)
+         If (0 &gt;= iTimeoutMs)
             ; Locking Failed due to timeout.
             Return False
          EndIf
@@ -73,7 +73,7 @@ EndFunction
 
 Function MutexRelease(Int iMutex)
    ; If this is a valid mutex decrement it.
-   If ((0 <= iMutex) && (_iMutexNext > iMutex))
+   If ((0 &lt;= iMutex) && (_iMutexNext &gt; iMutex))
       _aiMutex[iMutex] = _aiMutex[iMutex] - 1
    EndIf
 EndFunction
