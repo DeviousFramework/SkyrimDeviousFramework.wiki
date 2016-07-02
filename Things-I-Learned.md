@@ -28,7 +28,7 @@ EndEvent
 Int Function iMutexCreate(String szName, Int iTimeoutMs=1000)
    Int iIndex = -1
 
-   ; Lock the mutex protecting the mutex list to protect creating two mutexes at once.
+   ; Lock the mutex protecting the mutex list to protect creating two at once.
    ; AddXxxToArray() can unlock the thread allowing this function to run again.
    If (MutexLock(0, iTimeoutMs))
       iIndex = _aszMutexName.Find(szName)
