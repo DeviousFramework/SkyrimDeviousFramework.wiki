@@ -2,12 +2,6 @@
 ##GetModVersion()##
 <Pre>String GetModVersion()</Pre>
 Returns the version string for the mod.
-##GetPlayerTalkingTo()##
-<Pre>Actor GetPlayerTalkingTo()
-Returns None if no actor is speaking with the player.
-Returns the actor the player is speaking with.</Pre>
-This has always been a bit of a problem because there is only an interface to check if an NPC is speaking with the player. All nearby actors are checked. Some implementations check all actors in the same area as the player. Some also check all actors in all surrounding areas. This implementation checks all actors in the nearby actor list. Only time and extensive use will tell if this implementation is effective.
-Be wary. This feature is likely to be faster than most but it may not be accurate 100% of the time.
 ##IsPlayerCriticallyBusy()##
 <Pre>Bool IsPlayerCriticallyBusy(Bool bIncludeBleedout)
 bIncludeBleedout: Optional. Default to true. If false the player will not be
@@ -15,25 +9,50 @@ bIncludeBleedout: Optional. Default to true. If false the player will not be
                   other conditions are met.</Pre>
 Note: Detecting that the player is in bleedout is a bit of a best guess right now so use with caution.
 This checks if the player is involved in something that should not be interrupted. Primarily it checks if the player is involved in any scene and it does so by checking if the player's controls are locked. This will include sex, dialog scenes, and bleedout.
-##BlockXxxRegen()##
+##Block&lt;Stat>Regen()##
 <Pre>BlockHealthRegen()
 BlockMagicaRegen()
 BlockStaminaRegen()
 These functions require no paramenters.</Pre>
-When a player is enslaved sometimes it is unrealistic and detrimental to the enslavement for her to regenerate health, magica, and stamina at their normal (out of combat) rate. What good is it to punish a player with a whipping if they fully recover in a few seconds? Calling these functions will significantly inhibit the player's regeneration of their stats, while not preventing the regeneration entirely.
+When a player is enslaved sometimes it is unrealistic and detrimental to the enslavement for her to regenerate health, magica, and stamina at her normal (out of combat) rate. What good is it to punish a player with a whipping if she fully recovers in a few seconds? Calling these functions will significantly inhibit the player's regeneration of her stats, while not preventing the regeneration entirely.
 Each stat will be inhibited until the corresponding "Restore" function is called. The restore function must be called once for each time the block function is called. Thus, if two mods have health blocked it will not be restored until both mods call the restore function.
-##DisableXxx()##
+##Disable&lt;Stat>()##
 <Pre>DisableMagicka(Bool bDisable)
 DisableStamina(Bool bDisable)
 bDisable: Optional. Default to true. If false the stat will be re-enabled instead.</Pre>
 These functions are similar to to BlockMagickaRegen() and BlockStaminaRegen() except that they take away all of the player's Magicka or Stamina and reduce all regeneration of that stat.
-##RestoreXxxRegen()##
+##Restore&lt;Stat>Regen()##
 <Pre>RestoreHealthRegen()
 RestoreMagicaRegen()
 RestoreStaminaRegen()
 These functions require no paramenters.</Pre>
-Restores the player to their normal regeneration rates. These functions must be called once for each time the corresponding "Block" function is called.
-See the "Block" function description for further details.
+Restores the player to her normal regeneration rates. These functions must be called once for each time the corresponding "Block" function is called.
+See [Block&lt;Stat>Regen()](#blockstatregen) for further details.
+##Block&lt;Control>()##
+<Pre>BlockFastTravel()
+BlockMovement()
+BlockFighting()
+BlockCameraSwitch()
+BlockLooking()
+BlockSneaking()
+BlockMenu()
+BlockActivate()
+BlockJournal()
+These functions require no paramenters.</Pre>
+The game has a number of functions that block various controls the player normally has access to.  A lot of mods will enable and disable these controls on their own; however, this causes the situation where one mod will diable the control while another mod will enable it without knowing whether the first wants it to remain disabled.<Br>
+Having access to these features centralized allows us to keep track of how many mods have blocked each of these controls.  Controls will not be unblocked until all mods keeping them blocked have reported that is no longer necessary.
+##Restore&lt;Control>()##
+<Pre>RestoreFastTravel()
+RestoreMovement()
+RestoreFighting()
+RestoreCameraSwitch()
+RestoreLooking()
+RestoreSneaking()
+RestoreMenu()
+RestoreActivate()
+RestoreJournal()
+These functions require no paramenters.</Pre>
+See [Block&lt;Control>()](#blockcontrol) for further details.
 
 #API Master Functions#
 ##Constants: Master distances (MD_)##
@@ -140,7 +159,7 @@ Returns "" if no mod has registered that the player has a Master.</Pre>
 Upon registering an actor as the player's Master the registering mod is required to provide a string to identify itself, "DFW" for example. This is the string returned. The purpose of this is for a mod to check if one of it's features is controlling the player.
 ##SetMaster()##
 <Pre>Int SetMaster(Actor aNewMaster, String szMod, Int iPermissions,
-                   Int iMasterDistance, Bool bOverride)
+              Int iMasterDistance, Bool bOverride)
 aNewMaster: The actor who should be registered as controlling the player.
 szMod: A unique string identify which mod or feature is managing this Master.
 iPermissions: A set of actions permitted by this Master.
@@ -155,9 +174,9 @@ Returns WARNING(1) if a previous Master existed but the new Master was successfu
                    registered.
 Returns SUCCESS(0) if no previous Master existed and the new Master was successfully
                    registered.</Pre>
-This function should be called when a mod is attempting to take control of the player. It registers a new actor as the player's Master, controlling the player. Two different types of Masters can control the player. Nearby Masters typically represent someone keeping the player on a leash or actively watching the player. Distant Masters typically represent someone who has a collar or chastity belt locked on the player but has allowed the player to wander and explore on their own.<Br>
+This function should be called when a mod is attempting to take control of the player. It registers a new actor as the player's Master, controlling the player. Two different types of Masters can control the player. Nearby Masters typically represent someone keeping the player on a leash or actively watching the player. Distant Masters typically represent someone who has a collar or chastity belt locked on the player but has allowed the player to wander and explore on her own.<Br>
 If bOverride is set, any existing Master will be cleared. Note that nearby Masters only clear existing nearby Masters and distant Masters only clear distant Masters.<Br>
-If a Master is cleared this way, a New Master Event will be generated to notify the old mod that their control of the player has been taken over.<Br>
+If a Master is cleared this way, a New Master Event will be generated to notify the old mod that the mod's control of the player has been taken over.<Br>
 Warning: Some mods may not handle this New Master Event so check that enslavement is allowed before overriding a current Master.<Br>
 If the permissions include <Code>AP_SEX</Code> the player may be stopped at any time for sex from other mods. Make sure your Master's behaviour accounts for this.<Br>
 If the permissions include <Code>AP_ENSLAVE</Code> enslavement by your mod may be terminated by another mod taking control of the the player. Make sure your mod accounts for this by handling the New Master Event.
@@ -170,7 +189,7 @@ Returns WARNING(1) if the actor is not registered as the player's Master.
 Returns SUCCESS(0) if the actor was registered as the player's Master and has been
                    cleared.</Pre>
 Clears the specified actor indicating he is no longer controlling the player. The actor must be specified to help prevent mods from clearing Masters registered by other mods without authorization.<Br>
-Note: No event is generated when a Master is cleared this way.<Br>
+Note: No event is generated when a Master is cleared this way.  (Should this change?)<Br>
 ##ChangeMasterDistance()##
 <Pre>Int ChangeMasterDistance(Actor aMaster, Bool bMoveToDistant, Bool bOverride)
 aMaster: The Master who is being changed.
@@ -301,13 +320,26 @@ Trigger Keywords: zad_DeviousGag, zbfWornGag
 <Pre>Bool IsPlayerHobbled()</Pre>
 Are the player's feet locked in such a way as to be restrictive? Simply wearing cuffs that are not locked together should not register as being hobbled.<Br>
 Trigger Keywords: zad_DeviousBoots, zbfWornWrist (with zbfEffectNoMove or zbfEffectSlowMove), zad_DeviousLegCuffs (with zbfEffectNoMove or zbfEffectNoSprint or zbfEffectSlowMove)
+##GetBdsmFurniture()##
+<Pre>ObjectReference GetBdsmFurniture()
+Returns None if the player is not sitting on any BDSM furniture.</Pre>
+If the player is sitting on any ZAZ furniture (keyword zbfFurniture) a reference to the furniture will be returned.
+##SetBdsmFurnitureLocked()##
+<Pre>SetBdsmFurnitureLocked(Bool bLocked)
+bLocked: Optional. Default True. Whether the furniture is being locked (or unlocked).</Pre>
+Sets whether the ZAZ BDSM furniture (keyword zbfFurniture) the player is sitting in is locked. This mod attempts to disable the player's inventory when locked into BDSM furniture.
 ##GetVulnerability()##
 <Pre>Int GetVulnerability(Actor aActor)
-aActor: Option. Default player. Only vulnerability for the player is supported.
+aActor: Optional. Default player. Only vulnerability for the player is supported.
 Returns a value (0 - 100) of how vulnerable the player is.</Pre>
 This is determined by adding a vulnerability for a number of individual items based on how much they are configured in the MCM menu.<Br>
 Naked/Partially Covered, Collared, Arms Locked, Gagged, Other Restraints, Leashed, Night Time<Br>
 Other Restraints include: Hobble/Boots/Leg Cuffs, Arm Cuffs/Gloves, Visible Belt/Vaginal Piercings, Blindfold/Hood, Visible Bra/Nipple Clamps/Piercings, Visible Corset/Harness, Full Bondage Suit
+##GetWeaponLevel()##
+<Pre>Int GetWeaponLevel()
+Returns the weapon level of weapons or spells the player currently has equipped.</Pre>
+The intent of this function is to evaluate a character's (player or NPC) equipped weapons based on their level.  For instance a level 50 player wielding an Iron Dagger should report a rather low value, while a first level character wielding the same weapon would report a more reasonable value.<Br>
+This is meant to tie into the confidence level of NPCs; however, clearly evaluating a weapon's strength has turned out to be more difficult than expected.  While this function should be developed to reliably identify if the player has weapons or offensive spells equipped, it may be quite some time before the "effectiveness" of the weapons reported by this function is reliable.
 
 #API Nearby Actor Functions#
 ##Constants: Actor Flags (AF_)##
@@ -377,7 +409,7 @@ Or this actor is wearing a Collar, Corset, Harness, Arm Binder, Yoke, or Bondage
    <Tr>
       <Td>AF_BDSM_AWARE</Td>
       <Td>0x00000F00</Td>
-      <Td>A flag to encompass all types of actors (submissive and dominant) that are involved in BDSM in some way: subs, slaves, Masters, and slave traders.</Td>
+      <Td>A flag to encompass all types of actors (submissive and dominant) that are involved in BDSM in some way: submissives, slaves, owners, and slave traders.</Td>
    </Tr>
 </Table>
 ##GetNearbyActorList()##
@@ -416,8 +448,37 @@ iIncludeFlags: Optional. Default 0-All Flags.
 iIncludeFlags: Optional. Default 0-No Flags.
                Only return actors whose AF_ flags do not match these.</Pre>
 Return the actor from the nearby actor list who is nearest to the player and whose flags match the specified conditions.
+##IsActorNearby()##
+<Pre>Bool IsActorNearby(Actor aActor)
+aActor: The actor to check.</Pre>
+Checks if the specified actor is nearby (in the nearby actors list).
+##GetPlayerTalkingTo()##
+<Pre>Actor GetPlayerTalkingTo()
+Returns None if no actor is speaking with the player.
+Returns the actor the player is speaking with.</Pre>
+This has always been a bit of a problem because there is only an interface to check if an NPC is speaking with the player. All nearby actors are checked. Some implementations check all actors in the same area as the player. Some also check all actors in all surrounding areas. This implementation checks all actors in the nearby actor list. Only time and extensive use will tell if this implementation is effective.
+Be wary. This feature is likely to be faster than most but it may not be accurate 100% of the time.
 
 #API Leash Functions#
+##Constants: Leash Style (LS_)##
+<Table>
+   <Tr>
+      <Td>LS_AUTO</Td>
+      <Td>0</Td>
+      <Td>The mod will select between LS_DRAG and LS_TELEPORT attempting to provide an immersive leash experience for the player while trying to avoid getting the player into the more difficult situations.</Td>
+   </Tr>
+   <Tr>
+      <Td>LS_DRAG</Td>
+      <Td>1</Td>
+      <Td>When the player gets too far away (or when the player's leash is yanked for another reason) the player will be thrown off her feet and will tumble (ragdoll) along the ground.</Td>
+   </Tr>
+   <Tr>
+      <Td>LS_TELEPORT</Td>
+      <Td>2</Td>
+      <Td>When the player gets too far away (or when the player's leash is yanked for another reason) the player will be turned around and teleported (MoveTo) toward anchor point for the leash.</Td>
+   </Tr>
+</Table>
+
 ##SetLeashTarget()##
 <Pre>SetLeashTarget(ObjectReference oLeashTarget)
 oLeashTarget: The actor or object to leash the player to.
@@ -429,9 +490,60 @@ If being leashed to a nearby actor the actor should probably be registered as th
 iLength: The distance the player can move before she is jerked back.</Pre>
 Sets the distance the player can move from the leash target before she is jerked back.
 ##YankLeash()##
-<Pre>YankLeash()</Pre>
+<Pre>YankLeash(Float fDamageMultiplier, Int iOverrideLeashStyle=0, Bool bInterruptScene=True)
+fDamageMultiplier: Optional. Default 1-Standard Damage. A value to modify how much damage the leash does.
+                   Standard leash damage is normally set by the player in the MCM as a % of current health.
+                   Adjusting the standard value should generally be avoided.
+                   Setting this to 0 can stop the leash from doing any damage.
+iOverrideLeashStyle: Optional. Default 0-Do not override.  Providing a leash style will force that style to be used.
+bInterruptScene: Optional. Default True.  Specifies whether sex, conversation, or other scenes should be interrupted.
+                 Not supported.</Pre>
 Jerks the player toward the leash target. This will damage the player and cause her some disorientation.<Br>
 It can be used as a form of punishment, to rough up the player a little, or to gain an advantage in combat.
+##YankLeashWait()##
+<Pre>Int YankLeashWait(Int iTimeoutMs)
+iTimeoutMs: The maximum time in milliseconds to wait before returning.
+Returns FAIL(-1) if the function has waited the maximum amount of time but there is still a
+                 leash yank action in progress.
+Returns SUCCESS(0) if there is no leash yank action in progress upon returning from this function.</Pre>
+Yanking the player's leash, starting a conversation, and performing a scene should generally not be done at the same time.  Yanking the leash interrupts conversations and causes conversation subtext to disappear while playing scenes at the same time can increase the likelihood of stuck animations.  To reduce these issues call <Code>YankLeashWait()</Code> before starting a scene or a conversation.<Br>
+The leash yanking feature can have delays of 0.25 - 0.5 seconds to improve the realism of the leash.  The wait duration should be at least 500 ms.
+See [Leash Styles](#constants-leash-style-ls_) for further details.
+
+#API NPC Disposition#
+##GetActor&lt;Disposition>()##
+<Pre>Int GetActorAnger(Actor aActor, Int iMinValue, Int iMaxValue, Bool bCreateAsNeeded)
+Int GetActorConfidence(Actor aActor, Int iMinValue, Int iMaxValue, Bool bCreateAsNeeded)
+Int GetActorDominance(Actor aActor, Int iMinValue, Int iMaxValue, Bool bCreateAsNeeded)
+Int GetActorInterest(Actor aActor, Int iMinValue, Int iMaxValue, Bool bCreateAsNeeded)
+aActor: The actor to get the disposition value for.
+iMinValue: If the value has not been set for this actor set a random value between min and max.
+           Set to -1 if you do not want and initial value to be created.
+iMaxValue: If the value has not been set for this actor set a random value between min and max.
+bCreateAsNeeded: If this actor is not known to the system register him and set an initial value.
+Returns the actor's disposition value as stored by the system.
+Returns 50 if the actor isn't know and should not be created.
+Returns -1 if the actor's value hasn't been set and iMinValue is -1.</Pre>
+In order to keep NPC behaviour consistent across encounters these functions can be used to "register" actors with the system and keep track of their anger toward the player, their confidence toward the player, how dominant an individual each one is, and how interested they are in the player.  Once an NPC is registered with the system, his disposition toward the player can be increased or decreased using the [GetActor&lt;Disposition>()](#incactordisposition) functions.<Br>
+This system cannot store information about all NPCs the player meets. These functions should only be used with key NPCs that are interacting with the player.  At the very least, <Code>bCreateAsNeeded</Code> should be <Code>False</Code> for NPCs who are not known to be significant NPCs.
+
+##IncActor&lt;Disposition>()##
+<Pre>Int Function IncActorAnger(Actor aActor, Int iDelta, Int iMinValue, Int iMaxValue, Bool bCreateAsNeeded)
+Int Function IncActorConfidence(Actor aActor, Int iDelta, Int iMinValue, Int iMaxValue, Bool bCreateAsNeeded)
+Int Function IncActorDominance(Actor aActor, Int iDelta, Int iMinValue, Int iMaxValue, Bool bCreateAsNeeded)
+Int Function IncActorInterest(Actor aActor, Int iDelta, Int iMinValue, Int iMaxValue, Bool bCreateAsNeeded)
+aActor: The actor to get the disposition value for.
+iDelta: The amount to change the disposition.  Use a negative value to decrease the NPC's disposition.
+        If the actor's current disposition is not between iMinValue and iMaxValue it will not be changed.
+iMinValue: If the value has not been set for this actor set a random value between min and max.
+           Set to -1 if you do not want and initial value to be created.
+iMaxValue: If the value has not been set for this actor set a random value between min and max.
+bCreateAsNeeded: If this actor is not known to the system register him and set an initial value.
+Returns the actor's disposition value after it has been adjusted.
+Returns 50 if the actor isn't know and should not be created.
+Returns -1 if the actor's value hasn't been set and iMinValue is -1.</Pre>
+These functions can be used to increase or decrease the NPC's various disposition values.<Br>
+See [GetActor&lt;Disposition>()](#getactordisposition) for further details.
 
 #API Outgoing Events#
 ##DFW_NewMaster##
