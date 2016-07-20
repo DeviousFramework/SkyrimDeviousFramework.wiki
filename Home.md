@@ -11,6 +11,7 @@
 **[API Player Status](DeviousFramework-API#api-player-status-functions)**<Br>
 **[API Nearby Actors](DeviousFramework-API#api-nearby-actor-functions)**<Br>
 **[API Leash](DeviousFramework-API#api-leash-functions)**<Br>
+**[API NPC Disposition](DeviousFramework-API#api-npc-disposition)**<Br>
 **[API Outgoing Events](DeviousFramework-API#api-outgoing-events)**<Br>
 **DeviousFramework Code Samples**<Br>
 **[Code Samples: General](DeviousFramework-Samples#samples-general)**<Br>
@@ -18,6 +19,7 @@
 **[Code Samples: Player Status](DeviousFramework-Samples#samples-player-status)**<Br>
 **[Code Samples: Nearby Actors](DeviousFramework-Samples#samples-nearby-actors)**<Br>
 **[Code Samples: Leash](DeviousFramework-Samples#samples-leash)**<Br>
+**[Code Samples: NPC Disposition](DeviousFramework-Samples#samples-npc-disposition)**<Br>
 **[Code Samples: Outgoing Events](DeviousFramework-Samples#samples-outgoing-events)**<Br>
 **Things I Learned**<Br>
 **[Things I Learned: Threadding and Mutexes](Things-I-Learned#threading-and-mutexes)**<Br>
