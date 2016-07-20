@@ -490,22 +490,24 @@ If being leashed to a nearby actor the actor should probably be registered as th
 iLength: The distance the player can move before she is jerked back.</Pre>
 Sets the distance the player can move from the leash target before she is jerked back.
 ##YankLeash()##
-<Pre>YankLeash(Float fDamageMultiplier, Int iOverrideLeashStyle=0, Bool bInterruptScene=True)
-fDamageMultiplier: Optional. Default 1-Standard Damage. A value to modify how much damage the leash does.
-                   Standard leash damage is normally set by the player in the MCM as a % of current health.
-                   Adjusting the standard value should generally be avoided.
-                   Setting this to 0 can stop the leash from doing any damage.
-iOverrideLeashStyle: Optional. Default 0-Do not override.  Providing a leash style will force that style to be used.
-bInterruptScene: Optional. Default True.  Specifies whether sex, conversation, or other scenes should be interrupted.
-                 Not supported.</Pre>
+<Pre>YankLeash(Float fDamageMultiplier, Int iOverrideLeashStyle, Bool bInterruptScene)
+fDamageMultiplier: Optional. Default 1-Standard Damage. A value to modify how much
+                   damage the leash does. Standard leash damage is normally set by
+                   the player in the MCM as a % of current health. Adjusting the
+                   standard value should generally be avoided. Setting this to 0 can
+                   stop the leash from doing any damage.
+iOverrideLeashStyle: Optional. Default 0-Do not override.  Providing a leash style
+                     will force that style to be used.
+bInterruptScene: Optional. Default True.  Specifies whether sex, conversation, or
+                 other scenes should be interrupted. Not supported.</Pre>
 Jerks the player toward the leash target. This will damage the player and cause her some disorientation.<Br>
 It can be used as a form of punishment, to rough up the player a little, or to gain an advantage in combat.
 ##YankLeashWait()##
 <Pre>Int YankLeashWait(Int iTimeoutMs)
 iTimeoutMs: The maximum time in milliseconds to wait before returning.
-Returns FAIL(-1) if the function has waited the maximum amount of time but there is still a
-                 leash yank action in progress.
-Returns SUCCESS(0) if there is no leash yank action in progress upon returning from this function.</Pre>
+Returns FAIL(-1) if the function has waited the maximum amount of time but there is
+                 still a leash yank action in progress.
+Returns SUCCESS(0) if there is no leash yank action upon returning.</Pre>
 Yanking the player's leash, starting a conversation, and performing a scene should generally not be done at the same time.  Yanking the leash interrupts conversations and causes conversation subtext to disappear while playing scenes at the same time can increase the likelihood of stuck animations.  To reduce these issues call <Code>YankLeashWait()</Code> before starting a scene or a conversation.<Br>
 The leash yanking feature can have delays of 0.25 - 0.5 seconds to improve the realism of the leash.  The wait duration should be at least 500 ms.
 See [Leash Styles](#constants-leash-style-ls_) for further details.
@@ -513,14 +515,17 @@ See [Leash Styles](#constants-leash-style-ls_) for further details.
 #API NPC Disposition#
 ##GetActor&lt;Disposition>()##
 <Pre>Int GetActorAnger(Actor aActor, Int iMinValue, Int iMaxValue, Bool bCreateAsNeeded)
-Int GetActorConfidence(Actor aActor, Int iMinValue, Int iMaxValue, Bool bCreateAsNeeded)
-Int GetActorDominance(Actor aActor, Int iMinValue, Int iMaxValue, Bool bCreateAsNeeded)
-Int GetActorInterest(Actor aActor, Int iMinValue, Int iMaxValue, Bool bCreateAsNeeded)
+Int GetActorConfidence(Actor aActor, Int iMinValue, Int iMaxValue,
+                       Bool bCreateAsNeeded)
+Int GetActorDominance(Actor aActor, Int iMinValue, Int iMaxValue,
+                      Bool bCreateAsNeeded)
+Int GetActorInterest(Actor aActor, Int iMinValue, Int iMaxValue,
+                     Bool bCreateAsNeeded)
 aActor: The actor to get the disposition value for.
-iMinValue: If the value has not been set for this actor set a random value between min and max.
+iMinValue: If the value has not been set generate a random value between min and max.
            Set to -1 if you do not want and initial value to be created.
-iMaxValue: If the value has not been set for this actor set a random value between min and max.
-bCreateAsNeeded: If this actor is not known to the system register him and set an initial value.
+iMaxValue: If the value has not been set generate a random value between min and max.
+bCreateAsNeeded: If this actor is not known register him in the system.
 Returns the actor's disposition value as stored by the system.
 Returns 50 if the actor isn't know and should not be created.
 Returns -1 if the actor's value hasn't been set and iMinValue is -1.</Pre>
@@ -528,17 +533,21 @@ In order to keep NPC behaviour consistent across encounters these functions can 
 This system cannot store information about all NPCs the player meets. These functions should only be used with key NPCs that are interacting with the player.  At the very least, <Code>bCreateAsNeeded</Code> should be <Code>False</Code> for NPCs who are not known to be significant NPCs.
 
 ##IncActor&lt;Disposition>()##
-<Pre>Int Function IncActorAnger(Actor aActor, Int iDelta, Int iMinValue, Int iMaxValue, Bool bCreateAsNeeded)
-Int Function IncActorConfidence(Actor aActor, Int iDelta, Int iMinValue, Int iMaxValue, Bool bCreateAsNeeded)
-Int Function IncActorDominance(Actor aActor, Int iDelta, Int iMinValue, Int iMaxValue, Bool bCreateAsNeeded)
-Int Function IncActorInterest(Actor aActor, Int iDelta, Int iMinValue, Int iMaxValue, Bool bCreateAsNeeded)
+<Pre>Int Function IncActorAnger(Actor aActor, Int iDelta, Int iMinValue, Int iMaxValue,
+                           Bool bCreateAsNeeded)
+Int Function IncActorConfidence(Actor aActor, Int iDelta, Int iMinValue,
+                                Int iMaxValue, Bool bCreateAsNeeded)
+Int Function IncActorDominance(Actor aActor, Int iDelta, Int iMinValue,
+                               Int iMaxValue, Bool bCreateAsNeeded)
+Int Function IncActorInterest(Actor aActor, Int iDelta, Int iMinValue, Int iMaxValue,
+                              Bool bCreateAsNeeded)
 aActor: The actor to get the disposition value for.
-iDelta: The amount to change the disposition.  Use a negative value to decrease the NPC's disposition.
-        If the actor's current disposition is not between iMinValue and iMaxValue it will not be changed.
-iMinValue: If the value has not been set for this actor set a random value between min and max.
+iDelta: The amount to change the disposition.  Negative values decrease it.
+        It will only change if currently between iMinValue and iMaxValue.
+iMinValue: If the value has not been set generate a random value between min and max.
            Set to -1 if you do not want and initial value to be created.
-iMaxValue: If the value has not been set for this actor set a random value between min and max.
-bCreateAsNeeded: If this actor is not known to the system register him and set an initial value.
+iMaxValue: If the value has not been set generate a random value between min and max.
+bCreateAsNeeded: If this actor is not known register him in the system.
 Returns the actor's disposition value after it has been adjusted.
 Returns 50 if the actor isn't know and should not be created.
 Returns -1 if the actor's value hasn't been set and iMinValue is -1.</Pre>
