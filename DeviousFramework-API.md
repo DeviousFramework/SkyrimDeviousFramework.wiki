@@ -529,7 +529,7 @@ bCreateAsNeeded: If this actor is not known register him in the system.
 Returns the actor's disposition value as stored by the system.
 Returns 50 if the actor isn't know and should not be created.
 Returns -1 if the actor's value hasn't been set and iMinValue is -1.</Pre>
-In order to keep NPC behaviour consistent across encounters these functions can be used to "register" actors with the system and keep track of their anger toward the player, their confidence toward the player, how dominant an individual each one is, and how interested they are in the player.  Once an NPC is registered with the system, his disposition toward the player can be increased or decreased using the [GetActor&lt;Disposition>()](#incactordisposition) functions.<Br>
+In order to keep NPC behaviour consistent across encounters these functions can be used to "register" actors with the system and keep track of their anger toward the player, their confidence toward the player, how dominant an individual each one is, and how interested they are in the player.  Once an NPC is registered with the system, his disposition toward the player can be increased or decreased using the [IncActor&lt;Disposition>()](#incactordisposition) functions.<Br>
 This system cannot store information about all NPCs the player meets. These functions should only be used with key NPCs that are interacting with the player.  At the very least, <Code>bCreateAsNeeded</Code> should be <Code>False</Code> for NPCs who are not known to be significant NPCs.
 
 ##IncActor&lt;Disposition>()##
