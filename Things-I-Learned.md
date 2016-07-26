@@ -87,18 +87,18 @@ There are also some more complicated functions for "borrowing", "returning", "pa
 The zbfSlaveControl has a faction for identifying slaves:
 <Pre>; Please use the api functions to detect the actual state of the slave.
 ; (For rationale, see http://www.creationkit.com/GetFactionRank_-_Actor)
-; 
-; - -1: Actor is an escaped slave
-; -  0: Actor is a basic slave
+;
+; - -1: Actor is an escaped slave.
+; -  0: Actor is a basic slave.
 ; -  1: Actor is a friend to his/her master.
 ; -  2: Actor is a confidant to his/her master.
 ; -  3: Actor is an ally to his/her master.
 ; -  4: Actor is a lover to his/her master.
-; 
-; Increasing slave rank has no immediate implications, but these levels indicate how slavery can
-; progress from involuntary (0) to voluntary (4). These serve as an alternative to relationship
-; ranks, which do not persist across saves.
-; 
+;
+; Increasing slave rank has no immediate implications, but these levels indicate how
+; slavery can progress from involuntary (0) to voluntary (4). These serve as an
+; alternative to relationship ranks, which do not persist across saves.
+;
 Faction Property zbfFactionSlave Auto
 </Pre>
 While checking the faction rank can use the generic faction functions, for marking the player (or another actor) as a slave an API function is provided.<Br>
@@ -106,23 +106,23 @@ There are also some more complicated functions for "borrowing", "returning", "pa
 ##Identifying Slave Owners and Traders##
 The zbfSlaveControl has a few factions for identifying slave owners and traders:
 <Pre>; Indicates that the actor is a master to a slave.
-; 
-; The system does not check any inconsistencies in detecting actors being both masters and
-; slaves at the same time.
-; 
+;
+; The system does not check any inconsistencies in detecting actors being both
+; masters and slaves at the same time.
+;
 ; No defined ranks yet.
-; 
-; The special faction ::zbfFactionPlayerMaster should only be applied on the current owner(s) 
-; of the player character. It should always be paired with zbfFactionMaster.
-; 
+;
+; The special faction ::zbfFactionPlayerMaster should only be applied on the current
+; owner(s) of the player character. It should always be paired with zbfFactionMaster.
+;
 Faction Property zbfFactionMaster Auto
 Faction Property zbfFactionPlayerMaster Auto
 
-; Used for cosmetic purposes, ie. things like adding specific dialogue to a particular group
-; of people.
-; 
+; Used for cosmetic purposes, ie. things like adding specific dialogue to a
+; particular group of people.
+;
 ; No defined ranks yet.
-; 
+;
 Faction Property zbfFactionSlaver Auto
 </Pre>
 From what I understand generic faction functions can be used for working with these three factions.
