@@ -78,3 +78,117 @@ Function MutexRelease(Int iMutex)
    EndIf
 EndFunction
 </Pre>
+#ZAZ Player Slavery#
+The ZAZ Animation Pack has a number of features that help co-ordinate mods keeping track of player slavery.  There are three that I have learned about and I will describe them in this section with sample code.  Whether there are more or not, I am not sure.<Br>
+Note: From what I understand there are two main ZAZ Animation Pack files for working with the player as a slave, zbfSlaveControl.psc, and zbfSlaveActions.psc.  The slave control file focuses on identifying slaves and masters while the slave action file is more related to animations and applying restraints and devices.<Br>
+Note: If using the Devious Framework mod it will attempt to perform this registration automatically.<Br>
+There are also some more complicated functions for "borrowing", "returning", "pausing", and "resuming" the slave; however, I am not as confident in describing those functions and will not try to.
+##Marking the Player as a Slave##
+The zbfSlaveControl has a faction for identifying slaves:
+<Pre>; Please use the api functions to detect the actual state of the slave.
+; (For rationale, see http://www.creationkit.com/GetFactionRank_-_Actor)
+; 
+; - -1: Actor is an escaped slave
+; -  0: Actor is a basic slave
+; -  1: Actor is a friend to his/her master.
+; -  2: Actor is a confidant to his/her master.
+; -  3: Actor is an ally to his/her master.
+; -  4: Actor is a lover to his/her master.
+; 
+; Increasing slave rank has no immediate implications, but these levels indicate how slavery can
+; progress from involuntary (0) to voluntary (4). These serve as an alternative to relationship
+; ranks, which do not persist across saves.
+; 
+Faction Property zbfFactionSlave Auto
+</Pre>
+While checking the faction rank can use the generic faction functions, for marking the player (or another actor) as a slave an API function is provided.<Br>
+There are also some more complicated functions for "borrowing", "returning", "pausing", and "resuming" the slave; however, I am not as confident in describing those functions and will not try to.
+##Identifying Slave Owners and Traders##
+The zbfSlaveControl has a few factions for identifying slave owners and traders:
+<Pre>; Indicates that the actor is a master to a slave.
+; 
+; The system does not check any inconsistencies in detecting actors being both masters and
+; slaves at the same time.
+; 
+; No defined ranks yet.
+; 
+; The special faction ::zbfFactionPlayerMaster should only be applied on the current owner(s) 
+; of the player character. It should always be paired with zbfFactionMaster.
+; 
+Faction Property zbfFactionMaster Auto
+Faction Property zbfFactionPlayerMaster Auto
+
+; Used for cosmetic purposes, ie. things like adding specific dialogue to a particular group
+; of people.
+; 
+; No defined ranks yet.
+; 
+Faction Property zbfFactionSlaver Auto
+</Pre>
+From what I understand generic faction functions can be used for working with these three factions.
+##Sample Code##
+Here is some example code for registering the player as a slave with the ZAZ Animation Pack mod:
+<Pre>
+Actor _aPlayer
+zbfSlaveControl _qZbfSlave
+
+Event OnPlayerLoadGame()
+   _aPlayer = Game.GetPlayer()
+   _qZbfSlave = (Quest.GetQuest("zadQuest") As zbfSlaveControl)
+EndEvent
+
+Function EnslavePlayer(Actor aNewMaster)
+   If (_qZbfSlave)
+      ; Register the player enslavement with the ZAZ Animation Pack.
+      aNewMaster.AddToFaction(_qZbfSlave.zbfFactionMaster)
+      aNewMaster.AddToFaction(_qZbfSlave.zbfFactionPlayerMaster)
+      _qZbfSlave.EnslaveActor(_aPlayer, "DFW")
+   EndIf
+EndFunction
+
+Function FreePlayer(Actor aMaster, Bool bEscaped)
+   If (_qZbfSlave)
+      ; Clear the Master with the ZAZ Animation Pack.
+      aMaster.RemoveFromFaction(_qZbfSlave.zbfFactionMaster)
+      aMaster.RemoveFromFaction(_qZbfSlave.zbfFactionPlayerMaster)
+      _qZbfSlave.ReleaseSlave(_aPlayer, "DFW", bEscaped)
+   EndIf
+EndFunction
+</Pre>
+##Events from the ZAZ Animation Pack##
+The ZAZ Animation Pack mod also sends out events when an actor is enslaved, or released:
+<Pre>RegisterForModEvent("zbfSC_EnslaveActor", "OnEnslaveActor")
+RegisterForModEvent("zbfSC_FreeSlave", "OnFreeSlave")
+RegisterForModEvent("zbfSC_ReleaseSlave", "OnReleaseSlave")
+; Not yet fully ready to test, don't register these yet.
+;RegisterForModEvent("zbfSC_BorrowSlave", "OnBorrowSlave")
+;RegisterForModEvent("zbfSC_ReturnSlave", "OnReturnSlave")
+;RegisterForModEvent("zbfSC_PauseSlave", "OnPauseSlave")
+;RegisterForModEvent("zbfSC_ResumeSlave", "OnResumeSlave")
+</Pre>
+All of these use a Form (actor) and a string (mod) as parameters.  Here is an example of working with these events:
+<Pre>
+Actor _aPlayer
+
+Event OnPlayerLoadGame()
+   _aPlayer = Game.GetPlayer()
+
+   RegisterForModEvent("zbfSC_EnslaveActor", "ActorEnslaved")
+   RegisterForModEvent("zbfSC_FreeSlave", "ActorFreed")
+   RegisterForModEvent("zbfSC_ReleaseSlave", "ActorFreed")
+EndEvent
+
+Event ActorEnslaved(Form oActor, String szMod)
+   Actor aActor = (oActor As Actor)
+   If ((_aPlayer == aActor) && ("DFW" == szMod))
+      ...
+   EndIf
+EndEvent
+
+Event ActorFreed(Form oActor, String szMod)
+   Actor aActor = (oActor As Actor)
+   If ((_aPlayer == aActor) && ("DFW" == szMod))
+      ...
+   EndIf
+EndEvent
+</Pre>
