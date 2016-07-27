@@ -12,7 +12,7 @@ bIncludeBleedout: Optional. Default to true. If false the player will not be
 Note: Detecting that the player is in bleedout is a bit of a best guess right now so use with caution.
 This checks if the player is involved in something that should not be interrupted. Primarily it checks if the player is involved in any scene and it does so by checking if the player's controls are locked. This will include sex, dialog scenes, and bleedout.
 ##SceneStarting()##
-<Pre>Int SceneStarting(String szSceneName, Int iSceneTimeout, Int iWaitMs=0)
+<Pre>Int SceneStarting(String szSceneName, Int iSceneTimeout, Int iWaitMs)
 szSceneName: Any short unique name to give the scene.
 iSceneTimeout: The amount of time in seconds to wait before automatically
                considering the scene to be finished.
@@ -30,7 +30,7 @@ This function is used to release the scene "lock" flag indicating that a scene i
 ##GetCurrentScene()##
 <Pre>String GetCurrentScene()
 Returns the string name given in the most recent call to SceneStarting().
-Returns None if the timeout has expired or SceneDone() has been called since.
+Returns "" if the timeout has expired or SceneDone() has been called since.
 </Pre>
 Returns the name of the scene the DFW mod has it's scene "lock" flag locked for.
 ##Block&lt;Stat>Regen()##
