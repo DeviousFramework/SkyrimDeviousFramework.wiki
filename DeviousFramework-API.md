@@ -1,5 +1,6 @@
 #API General Functions#
 ##GetModVersion()##
+|-----------------------------------------------------------------------------------|
 <Pre>String GetModVersion()</Pre>
 Returns the version string for the mod.
 ##IsPlayerCriticallyBusy()##
@@ -13,10 +14,12 @@ This checks if the player is involved in something that should not be interrupte
 ##SceneStarting()##
 <Pre>Int SceneStarting(String szSceneName, Int iSceneTimeout, Int iWaitMs=0)
 szSceneName: Any short unique name to give the scene.
-iSceneTimeout: The amount of time in seconds to wait before automatically considering the scene to be finished.
-iWaitMs: Optional. Default to 0 (don't wait). The time in milliseconds to wait if a current scene is running.
-Returns FAIL(-1) if another scene is running and continues to run until the wait period is over.
-Returns SUCCESS(0) if the scene lock can be locked for this scene before returning from this function.
+iSceneTimeout: The amount of time in seconds to wait before automatically
+               considering the scene to be finished.
+iWaitMs: Optional. Default to 0 (don't wait). The time in milliseconds to wait if a
+         current scene is running.
+Returns FAIL(-1) if another scene is running even after the wait period is over.
+Returns SUCCESS(0) if the scene lock can be locked for this scene.
 </Pre>
 This function sets a flag to "lock" the scene.  This "lock" flag should be used to prevent multiple scenes from different mods running at the same time.  If the scene "lock" flag is already in use by another mod this function will return FAIL, indicating a new scene should not start.
 ##SceneDone()##
