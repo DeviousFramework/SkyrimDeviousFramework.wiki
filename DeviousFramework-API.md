@@ -6,9 +6,30 @@ Returns the version string for the mod.
 <Pre>Bool IsPlayerCriticallyBusy(Bool bIncludeBleedout)
 bIncludeBleedout: Optional. Default to true. If false the player will not be
                   considered busy during the bleedout time regardless of whether
-                  other conditions are met.</Pre>
+                  other conditions are met.
+</Pre>
 Note: Detecting that the player is in bleedout is a bit of a best guess right now so use with caution.
 This checks if the player is involved in something that should not be interrupted. Primarily it checks if the player is involved in any scene and it does so by checking if the player's controls are locked. This will include sex, dialog scenes, and bleedout.
+##SceneStarting()##
+<Pre>Int SceneStarting(String szSceneName, Int iSceneTimeout, Int iWaitMs=0)
+szSceneName: Any short unique name to give the scene.
+iSceneTimeout: The amount of time in seconds to wait before automatically considering the scene to be finished.
+iWaitMs: Optional. Default to 0 (don't wait). The time in milliseconds to wait if a current scene is running.
+Returns FAIL(-1) if another scene is running and continues to run until the wait period is over.
+Returns SUCCESS(0) if the scene lock can be locked for this scene before returning from this function.
+</Pre>
+This function sets a flag to "lock" the scene.  This "lock" flag should be used to prevent multiple scenes from different mods running at the same time.  If the scene "lock" flag is already in use by another mod this function will return FAIL, indicating a new scene should not start.
+##SceneDone()##
+<Pre>SceneDone(String szSceneName)
+szSceneName: This must be the same name given in the SceneStarting() call.
+</Pre>
+This function is used to release the scene "lock" flag indicating that a scene is done.  The "lock" flag can be automatically released if the timeout from the SceneStarting() function call expires.
+##GetCurrentScene()##
+<Pre>String GetCurrentScene()
+Returns the string name given in the most recent call to SceneStarting().
+Returns None if the timeout has expired or SceneDone() has been called since.
+</Pre>
+Returns the name of the scene the DFW mod has it's scene "lock" flag locked for.
 ##Block&lt;Stat>Regen()##
 <Pre>BlockHealthRegen()
 BlockMagicaRegen()
