@@ -1,7 +1,7 @@
 #API General Functions#
 ##GetModVersion()##
-|-----------------------------------------------------------------------------------|
-<Pre>String GetModVersion()</Pre>
+<Pre>|-----------------------------------------------------------------------------------|
+String GetModVersion()</Pre>
 Returns the version string for the mod.
 ##IsPlayerCriticallyBusy()##
 <Pre>Bool IsPlayerCriticallyBusy(Bool bIncludeBleedout)
