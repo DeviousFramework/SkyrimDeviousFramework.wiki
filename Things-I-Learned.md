@@ -192,3 +192,25 @@ Event ActorFreed(Form oActor, String szMod)
    EndIf
 EndEvent
 </Pre>
+#Reporting Quest Variables#
+Sometimes it is necessary to get script and quest variables to mod authors.  This can be a bit of an involved process but it helps diagnose problems greatly.  There are four steps to getting this done:<Br>
+
+1. Make sure Papyrus Logging is turned on.  This is described in a number of places.  An Internet search should provide you with instructions.  Make sure your Skyrim.ini files has the following section:
+<Pre>
+[Papyrus]
+fPostLoadUpdateTimeMS=500.0
+bEnableLogging=1
+bEnableTrace=1
+bLoadDebugInformation=1
+</Pre>
+You Skyrim.ini file should be located in your Windows user's Documents directory under "My Games"\Skyrim or somewhere similar.<Br>
+
+2. Make sure commands from your console also get printed in your papyrus log file.  To achieve this you need to install a mod called ConSkrybe from the Nexus mod repository:<Br>
+<https://www.nexusmods.com/skyrim/mods/19630><Br>
+
+3. Run your game and print the quest variables to your console.  With ConScrybe running this should automatically dump the variables into the papyrus log file.  Open the console using the tilde key (<Code>`</Code> beside the 1 on most keyboards) then enter the following two commands:
+<Pre>
+ShowQuestVars _dfwDeviousFramework
+ShowQuestVars _dfwsDfwSupport
+</Pre><Br>
+4. Quit the game and find your papyrus log file to provide to the mod author.  The papyrus log file should be located in your Windows user's Documents directory under "My Games"\Skyrim\Logs\Script or somewhere similar.  The log file for the last game played would be "Papyrus.0.log".
