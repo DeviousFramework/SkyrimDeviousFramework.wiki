@@ -78,9 +78,9 @@ Function MutexRelease(Int iMutex)
    EndIf
 EndFunction
 </Pre>
-#ZAZ Player Slavery#
-The ZAZ Animation Pack has a number of features that help co-ordinate mods keeping track of player slavery.  There are three that I have learned about and I will describe them in this section with sample code.  Whether there are more or not, I am not sure.<Br>
-Note: From what I understand there are two main ZAZ Animation Pack files for working with the player as a slave, zbfSlaveControl.psc, and zbfSlaveActions.psc.  The slave control file focuses on identifying slaves and masters while the slave action file is more related to animations and applying restraints and devices.<Br>
+#ZaZ Player Slavery#
+The ZaZ Animation Pack has a number of features that help co-ordinate mods keeping track of player slavery.  There are three that I have learned about and I will describe them in this section with sample code.  Whether there are more or not, I am not sure.<Br>
+Note: From what I understand there are two main ZaZ Animation Pack files for working with the player as a slave, zbfSlaveControl.psc, and zbfSlaveActions.psc.  The slave control file focuses on identifying slaves and masters while the slave action file is more related to animations and applying restraints and devices.<Br>
 Note: If using the Devious Framework mod it will attempt to perform this registration automatically.<Br>
 There are also some more complicated functions for "borrowing", "returning", "pausing", and "resuming" the slave; however, I am not as confident in describing those functions and will not try to.
 ##Marking the Player as a Slave##
@@ -127,7 +127,7 @@ Faction Property zbfFactionSlaver Auto
 </Pre>
 From what I understand generic faction functions can be used for working with these three factions.
 ##Sample Code##
-Here is some example code for registering the player as a slave with the ZAZ Animation Pack mod:
+Here is some example code for registering the player as a slave with the ZaZ Animation Pack mod:
 <Pre>
 Actor _aPlayer
 zbfSlaveControl _qZbfSlave
@@ -139,7 +139,7 @@ EndEvent
 
 Function EnslavePlayer(Actor aNewMaster)
    If (_qZbfSlave)
-      ; Register the player enslavement with the ZAZ Animation Pack.
+      ; Register the player enslavement with the ZaZ Animation Pack.
       aNewMaster.AddToFaction(_qZbfSlave.zbfFactionMaster)
       aNewMaster.AddToFaction(_qZbfSlave.zbfFactionPlayerMaster)
       _qZbfSlave.EnslaveActor(_aPlayer, "DFW")
@@ -148,15 +148,15 @@ EndFunction
 
 Function FreePlayer(Actor aMaster, Bool bEscaped)
    If (_qZbfSlave)
-      ; Clear the Master with the ZAZ Animation Pack.
+      ; Clear the Master with the ZaZ Animation Pack.
       aMaster.RemoveFromFaction(_qZbfSlave.zbfFactionMaster)
       aMaster.RemoveFromFaction(_qZbfSlave.zbfFactionPlayerMaster)
       _qZbfSlave.ReleaseSlave(_aPlayer, "DFW", bEscaped)
    EndIf
 EndFunction
 </Pre>
-##Events from the ZAZ Animation Pack##
-The ZAZ Animation Pack mod also sends out events when an actor is enslaved, or released:
+##Events from the ZaZ Animation Pack##
+The ZaZ Animation Pack mod also sends out events when an actor is enslaved, or released:
 <Pre>RegisterForModEvent("zbfSC_EnslaveActor", "OnEnslaveActor")
 RegisterForModEvent("zbfSC_FreeSlave", "OnFreeSlave")
 RegisterForModEvent("zbfSC_ReleaseSlave", "OnReleaseSlave")
@@ -191,6 +191,141 @@ Event ActorFreed(Form oActor, String szMod)
       ...
    EndIf
 EndEvent
+</Pre>
+#ZaZ Animation Pack - Animations#
+Trying out the leash game feature of the DFW Support mod you'll notice an animation where the slaver approaches the player, bends a little, and is clearly doing something to the player.  Trying out the BDSM furniture features of the DFW Support mod you'll notice an animation where various NPCs approach the player in BDSM furniture, bend a little, and appear to do something to the player or the furniture.  These are both animations for the ZaZ Animation Pack and I expect some people may be interested in how to perform these animations.<Br>
+Note that these two animations are not interchangeable.  When in furniture the furniture animation must be used.  When not in furniture the regular animation must be used.  I suggest making a generic function that detects whether the player is in furniture and the starts the appropriate animation.<Br>
+Here is the code that I use:<Br>
+<Pre>
+String S_MOD = "DFWS"
+Function OnLoadGame()
+   _qFramework = (Quest.GetQuest("_dfwDeviousFramework") As dfwDeviousFramework)
+   _qZbfSlaveActions = zbfSlaveActions.GetApi()
+EndFunction
+
+Function PlayApproachAnimation(Actor aNpc, String szMessage)
+   ; If we can't lock the DFW scene flag don't try to start a scene.
+   If (_qFramework.SceneStarting(S_MOD, 60))
+      Return
+   EndIf
+
+   ; Wait for the NPC if he is in the process of sitting or standing.
+   ActorSitStateWait(aNpc)
+
+   _qFramework.YankLeashWait(500)
+   If (_qFramework.GetBdsmFurniture())
+      ImmobilizePlayer()
+      _qZbfSlaveActions.RestrainInDevice(None, aNpc, \
+                                         asMessage=S_MOD + "_Furniture" + szMessage)
+   Else
+      _qZbfSlaveActions.BindPlayer(akMaster=aNpc, asMessage=S_MOD + "_" + szMessage)
+   EndIf
+EndFunction
+</Pre>
+You'll notice a few things about this code:<Br>
+* There is an <Code>ActorSitStateWait(aNpc)</Code> function called.  I don't know whether this is necessary or not.  This is to avoid starting a scene while the actor is transitioning between sitting and standing.  Some things, such as activating the NPC do not work at this time so I am trying to avoid starting scenes during this time as well.  You can find the code for this function below.<Br>
+* There is a call to the DFW <Code>SceneStarting()</Code> function.  This is an attempt to co-ordinate scenes between mods.  If another mod is in a scene this call will fail and you shouldn't start the scene.  If you are not using DFW simply omit this code.  Remember that you need to end the scene once it is complete as well.
+* These functions don't actually do anything.  They simply play the animation.  That is what <Code>szMessage</Code> is for.  When the animation finishes playing you will receive an event you need to be registered for.  That is where I have chosen do perform the actual actions that are being performed:<Br>
+
+<Pre>
+Function OnLoadGame()
+   RegisterForModEvent("ZapSlaveActionDone", "OnSlaveActionDone")
+EndFunction
+
+Event OnSlaveActionDone(String szType, String szMessage, Form oMaster, \
+                        Int iSceneIndex)
+   ; We are only interested in animations that we started.
+   If (S_MOD != Substring(szMessage, 0, 4))
+      Return
+   EndIf
+
+   If (S_MOD + "_Assault" == szMessage)
+      ... (Un)Restrain the player ...
+      _qFramework.SceneDone(S_MOD)
+   ElseIf (S_MOD + "_FurnitureAssault" == szMessage)
+      ... (Un)Restrain the player while she is in furniture ...
+
+      ; The animation unlocks the player from the furniture.
+      ; Make sure she is locked back up properly.
+      _qZbfSlaveActions.RestrainInDevice(_oBdsmFurniture, aMaster, S_MOD)
+   ElseIf (S_MOD == szMessage)
+      ; The player is now locked back up.  End the scene.
+      If (0 < _iMovementSafety)
+         _iMovementSafety = 0
+         ReMobilizePlayer()
+      EndIf
+      _qFramework.SceneDone(S_MOD)
+   EndIf
+EndEvent
+</Pre>
+**Important note:** In the code above you will see a call to <Code>ImmobilizePlayer()</Code> when doing a furniture scene.  This is because doing a furniture event scene unlocks the player and locks her back into the furniture.  Having the player run around in the brief moment while she is unlocked causes problems.  **This is not the right way to play this furniture animation.**  I know there is a way to just play the animation without affecting the player at all; however, I have not figured out how to do that yet.  Code for the <Code>ImmobilizePlayer()</Code> function is as follows:<Br>
+<Pre>
+Function ImmobilizePlayer()
+   If (0 >= _iMovementSafety)
+      _iMovementSafety = 20
+      _fMovementAmount = (_aPlayer.GetActorValue("SpeedMult") * 0.90)
+      _aPlayer.ModActorValue("SpeedMult", 0.0 - _fMovementAmount)
+      _aPlayer.ModActorValue("CarryWeight", 0.1)
+   EndIf
+EndFunction
+</Pre>
+Movement safety is a security measure that counts down every update poll and eventually releases the player's controls in the event that the scene doesn't finish properly.  Once the player's speed is changed a small change to her carry weight must be called for it to take effect.  The carry weight is restored when the movement is restored.<Br>
+Code for the <Code>ActorSitStateWait()</Code> function:
+<Pre>
+Function ActorSitStateWait(Actor aActor, Int iMaxWaitMs=1500)
+   Int iSitState = aActor.GetSitState()
+   While ((0 < iMaxWaitMs) && ((2 == iSitState) || (4 == iSitState)))
+      Utility.Wait(0.1)
+      iMaxWaitMs -= 100
+      iSitState = aActor.GetSitState()
+   EndWhile
+EndFunction
+</Pre>
+#Devious Devices#
+Eventually I would like to support both ZaZ Animation Pack devices and Devious Devices; however, since devices are not the main focus of the mod I had to start with one and focus more of my time on other aspects of the mod.  For now I have been focusing on working with a limited set of Devious Devices, primarily because I could not figure out how to lock ZaZ Animation Pack devices.<Br>
+Even though I am not using ZaZ Animation Pack devices I am using the ZaZ Animation Pack animations to apply Devious Devices.  See the section above for more details.<Br>
+Devious Devices consist of two pieces of armour, an inventory device and a rendered device.<Br>
+To work with Devious Devices you need: the device type keyword, the inventory device, and the rendered device.<Br>
+The keyword can be used from the <Code>zadLibs</Code> script of the <Code>zadQuest</Code> quest:
+<Pre>
+_qZadLibs = (Quest.GetQuest("zadQuest") As Zadlibs)
+</Pre>
+Normally you will have access to the inventory device and you will need to get the rendered device from that:
+<Pre>
+Armor oRestraintRendered = _qZadLibs.GetRenderedDevice(oRestraintInventory)
+</Pre>
+There are two ways to get the inventory device:<Br>
+1. From the player's inventory:<Br>
+<Pre>
+Armor oGagInventory = _qZadLibs.GetWornDevice(_aPlayer, _qZadLibs.zad_DeviousGag)
+Armor oArmInventory = _qZadLibs.GetWornDevice(_aPlayer, \
+                                              _qZadLibs.zad_DeviousArmbinder)
+If (!oArmInventory)
+   oArmInventory = _qZadLibs.GetWornDevice(_aPlayer, _qZadLibs.zad_DeviousYoke)
+EndIf
+If (!oArmInventory)
+   oArmInventory = _qZadLibs.GetWornDevice(_aPlayer, _qZadLibs.zad_DeviousGloves)
+EndIf
+</Pre>
+You can see that for some devices you won't know the exact keyword restraining the player so you may have to try several just to be sure.<Br>
+If the player is not wearing inventory devices and does not have any in her inventory, you will generally want to get some randomly from a list.  As far as I am aware there is no API for doing so and it is not entirely trivial.  There are several mods out there that do that and it might be worthwhile to look into their code to see how it is done.  As this is not the focus of my mod I have limited my code to only a few restraints and I created the list myself.<Br>
+For example my pony boots list consists of:<Br>
+<Pre>
+_aoLegRestraints = New Armor[2]
+;;; zadx_XinWTLPonyBootsInventory
+_aoLegRestraints[00] = \
+   (Game.GetFormFromFile(0x000116FA, "Devious Devices - Expansion.esm") as Armor)
+;;; zadx_XinWTEbonitePonyBootsInventory
+_aoLegRestraints[01] = \
+   (Game.GetFormFromFile(0x000116FE, "Devious Devices - Expansion.esm") as Armor)
+</Pre>
+To get the 0x000... ID for these items I opened the <Code>Devious Devices - Expansion.esm</Code> in the creation kit under Item => Armor.  I filtered the armour using "zad*Inventory" and searched the list for any footwear I found appropriate.  The form ID for these items is what you would use, stripping off the first three numbers.  So <Code>zadx_XinWTLPonyBootsInventory</Code> (which is <Code>070116FA</Code>) becomes <Code>0x000116FA</Code>.<Br>
+Once you have the inventory device, the rendered device, and the keyword it is quite straightforward to add the devices to the player and remove them:<Br>
+<Pre>
+_qZadLibs.EquipDevice(_aPlayer, oInventoryCollar, oRenderedCollar, \
+                      _qZadLibs.zad_DeviousCollar)
+_qZadLibs.RemoveDevice(_aPlayer, oInventoryGag, oRenderedGag, \
+                       _qZadLibs.zad_DeviousGag)
 </Pre>
 #Reporting Quest Variables#
 Sometimes it is necessary to get script and quest variables to mod authors.  This can be a bit of an involved process but it helps diagnose problems greatly.  There are four steps to getting this done:<Br>
