@@ -23,7 +23,9 @@
 **[Code Samples: Outgoing Events](DeviousFramework-Samples#samples-outgoing-events)**<Br>
 **Things I Learned**<Br>
 **[Things I Learned: Threadding and Mutexes](Things-I-Learned#threading-and-mutexes)**<Br>
-**[Things I Learned: ZAZ Player Slavery](Things-I-Learned#zaz-player-slavery)**<Br>
+**[Things I Learned: ZaZ Player Slavery](Things-I-Learned#zaz-player-slavery)**<Br>
+**[Things I Learned: ZaZ Animations](Things-I-Learned#zaz-animation-pack---animations)**<Br>
+**[Things I Learned: Devious Devices](Things-I-Learned#devious-devices)**<Br>
 **[Things I Learned: Reporting Quest Variables](Things-I-Learned#reporting-quest-variables)**<Br>
 
 #Mod Description#
