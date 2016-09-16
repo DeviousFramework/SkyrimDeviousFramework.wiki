@@ -347,5 +347,8 @@ You Skyrim.ini file should be located in your Windows user's Documents directory
 <Pre>
 ShowQuestVars _dfwDeviousFramework
 ShowQuestVars _dfwsDfwSupport
-</Pre><Br>
-4. Quit the game and find your papyrus log file to provide to the mod author.  The papyrus log file should be located in your Windows user's Documents directory under "My Games"\Skyrim\Logs\Script or somewhere similar.  The log file for the last game played would be "Papyrus.0.log".
+</Pre>
+Now is a good time to perform the actions that are not working so they can be reported to the log file as well.<Br>
+4. Quit the game and provide two files to the mod author:<Br>
+The ConSkrybe log file containing a list of all variables in the scripts.  "ConSkrybe.log" located in the Skyrim games folder "Steam\steamapps\common\Skyrim"<Br>
+Your papyrus log file containing log files from the most recent game where you performed the actions that are not working.  The papyrus log file should be located in your Windows user's Documents directory under "My Games"\Skyrim\Logs\Script or somewhere similar.  The log file for the last game played would be "Papyrus.0.log".<Br>
