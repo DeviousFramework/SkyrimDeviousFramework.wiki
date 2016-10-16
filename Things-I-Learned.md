@@ -352,3 +352,32 @@ Now is a good time to perform the actions that are not working so they can be re
 4. Quit the game and provide two files to the mod author:<Br>
 The ConSkrybe log file containing a list of all variables in the scripts.  "ConSkrybe.log" located in the Skyrim games folder "Steam\steamapps\common\Skyrim"<Br>
 Your papyrus log file containing log files from the most recent game where you performed the actions that are not working.  The papyrus log file should be located in your Windows user's Documents directory under "My Games"\Skyrim\Logs\Script or somewhere similar.  The log file for the last game played would be "Papyrus.0.log".<Br>
+
+#Making a Clean Save#
+If you don't want all of the background information you can skip down to the **How to Clean** section.
+##Introduction##
+A lot of places on the internet talk about "Clean Saves" but it is rarely explained what a clean save is.<Br>
+A save game file contains many things.  Of particular note are the scripts used by the mods.  In each save game there is a copy of each mod's "scripts" as well as all of the "script instances" actively in use.<Br>
+I use something called "Save Game Script Cleaner" (a.k.a. "SaveTool") to clean (and to look at) save game files:<Br>
+[http://www.nexusmods.com/skyrim/mods/52363](http://www.nexusmods.com/skyrim/mods/52363)<Br>
+Another tool in the community is [Savegame script scalpel](http://www.nexusmods.com/skyrim/mods/53045).  It looks like these might both be replaced by a newer tool called [ReSaver](http://www.nexusmods.com/skyrim/mods/76776) of SkyrimTools.<Br>
+##A Note About Scripts (for modders)##
+Looking at your save game files you will see the "Scripts" and "ScriptInstances" section of the saved game.  Unless I am mistaken, each script is separated into parts common to all instance of the script (i.e. "Scripts") and parts that need to be different for each instance of the script.<Br>
+The common part of each script is primarily the code, the behaviour of the script.  This is updated from the script's file on disk regularly.  Most likely when each game is loaded.<Br>
+The instance specific part of each script is primarily variables for each instance of the script.  Variables can change over time and each instance of the script needs to keep track of the values of its variables separately.  An important thing to understand is **these values are never updated**.  If new variables are added to a script, all script instances will pick up the new variable; however, (I believe) these variables will be initialized to 0, regardless of what their initial value in the script is.  Additionally, once these variables have a value in the script they are set until running code changes them.  Changing their initial values in the script will not affect values in instances of scripts that have already been created.<Br>
+##Reasons to Clean##
+When a mod is uninstalled none of these scripts will be removed from the saved games.  Additionally, if a new version of the mod is installed all of the old versions of the script will still exist and in many cases the game will try to use the old script instances saved in the game.  While the game can handle the cases of mods disappearing as well as scripts and variables that don't exist by ignoring them, sometimes having the game attempt to use old information from a saved game can crash the game regularly, making the saved game file more or less unplayable.<Br>
+**Cleaning your save game files regularly removes old information from the file, greatly improving the stability of the saved game file.**<Br>
+Additionally, if a mod author has suggested that an upgrade requires a clean save, it is very likely that they have made a change to the scripts which they know won't be compatible with old information in a saved game file.  In this case the game may not crash, but the mod won't quite work as expected if your saved games aren't cleaned.<Br>
+In addition to scripts there are timers and a number of other things in the saved game file that can get out of date.<Br>
+Although game can be cleaned with the mod still installed, it is significantly easier to clean a mod that has been uninstalled.  The saved game cleaning tools have the ability to look for scripts and information for mods that are no longer in use and delete them all.  It is recommended to uninstall mods that need to be cleaned.<Br>
+##How to Clean##
+1. Download the [Save Game Script Cleaner](http://www.nexusmods.com/skyrim/mods/52363).<Br>
+2. Save your game under a new save.  Ideally this should be in a small indoor area and the area should not contain any features of the mod being uninstalled.<Br>
+3. Uninstall the mod(s) to be cleaned.<Br>
+4. Load the game and save it again under a new save.  I believe this marks missing scripts as "orphaned" in the save game file.<Br>
+5. In addition to loading the game and saving the game again it may help to wait for some time in game before saving.  This will clean up some of the timers that should no longer exist.  (2 - 24 hours maybe)<Br>
+6. Load your saved game in the Save Game Script Cleaner.<Br>
+7. Remove all references to the mod(s).<Br>
+For the DFW mod the recommended method of doing this is using the "FixScriptInstances" and "Delete all #" features of the Save Game Script Cleaner.<Br>
+8. Reinstall the mod and load the saved game.<Br>
