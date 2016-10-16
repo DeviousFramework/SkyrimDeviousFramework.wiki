@@ -27,6 +27,7 @@
 **[Things I Learned: ZaZ Animations](Things-I-Learned#zaz-animation-pack---animations)**<Br>
 **[Things I Learned: Devious Devices](Things-I-Learned#devious-devices)**<Br>
 **[Things I Learned: Reporting Quest Variables](Things-I-Learned#reporting-quest-variables)**<Br>
+**[Things I Learned: Making a Clean Save](Things-I-Learned#making-a-clean-save)**<Br>
 
 #Mod Description#
 This mod is intended to support other mods that want to make use of devious devices and help them co-ordinate between each other.
