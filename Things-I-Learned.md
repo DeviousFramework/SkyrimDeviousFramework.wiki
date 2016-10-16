@@ -380,4 +380,6 @@ Although game can be cleaned with the mod still installed, it is significantly e
 6. Load your saved game in the Save Game Script Cleaner.<Br>
 7. Remove all references to the mod(s).<Br>
 For the DFW mod the recommended method of doing this is using the "FixScriptInstances" and "Delete all #" features of the Save Game Script Cleaner.<Br>
+You can see all of the DFW scripts by typing "dfw" in the filter box in the top left corner of the Scripts section.<Br>
 8. Reinstall the mod and load the saved game.<Br>
+9. Remember that for DFW the game needs to be saved and loaded once the scripts are initialized for some features to work properly.<Br>
