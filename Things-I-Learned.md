@@ -343,7 +343,7 @@ You Skyrim.ini file should be located in your Windows user's Documents directory
 2. Make sure commands from your console also get printed in your papyrus log file.  To achieve this you need to install a mod called ConSkrybe from the Nexus mod repository:<Br>
 <https://www.nexusmods.com/skyrim/mods/19630><Br>
 
-3. Run your game and print the quest variables to your console.  With ConScrybe running this should automatically dump the variables into the papyrus log file.  Open the console using the tilde key (<Code>`</Code> beside the 1 on most keyboards) then enter the following two commands:
+3. Run your game and print the quest variables to your console.  With ConSkrybe running this should automatically dump the variables into the ConSkrybe log file.  Open the console using the tilde key (<Code>`</Code> beside the 1 on most keyboards) then enter the following two commands:
 <Pre>
 ShowQuestVars _dfwDeviousFramework
 ShowQuestVars _dfwsDfwSupport
