@@ -355,6 +355,12 @@ Your papyrus log file containing log files from the most recent game where you p
 
 #Making a Clean Save#
 If you don't want all of the background information you can skip down to the **How to Clean** section.
+##A Word of Warning##
+The makers of the Unofficial Skyrim patch advise against ever cleaning a save game file and I very much expect those developers know what they are talking about.  Unfortunately, I don't know their rationale behind this comment and I know that in some extreme circumstances my mod won't function correctly without a clean save.<Br>
+At this time I must continue to recommend a clean save for some upgrades (version 2.00 for example) and I don't know of a way around it.<Br>
+A quote from [Skyrim Unofficial Patch FAQ](http://afkmods.iguanadons.net/index.php?/topic/3581-frequently-asked-questions-about-the-project)<Br>
+"Do I need to do a clean save when upgrading?"<Br>
+"No! When upgrading one of the unofficial patches, you simply need to copy the new files in and overwrite the old ones. NEVER follow advice given by someone to do a "clean save". In Skyrim, there is no such thing. Performing one can lead to corrupting your save, and nobody really wants that."<Br>
 ##Introduction##
 A lot of places on the internet talk about "Clean Saves" but it is rarely explained what a clean save is.<Br>
 A save game file contains many things.  Of particular note are the scripts used by the mods.  In each save game there is a copy of each mod's "scripts" as well as all of the "script instances" actively in use.<Br>
