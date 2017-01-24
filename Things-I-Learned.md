@@ -353,6 +353,8 @@ Now is a good time to perform the actions that are not working so they can be re
 The ConSkrybe log file containing a list of all variables in the scripts.  "ConSkrybe.log" located in the Skyrim games folder "Steam\steamapps\common\Skyrim"<Br>
 Your papyrus log file containing log files from the most recent game where you performed the actions that are not working.  The papyrus log file should be located in your Windows user's Documents directory under "My Games"\Skyrim\Logs\Script or somewhere similar.  The log file for the last game played would be "Papyrus.0.log".<Br>
 
+**Note:** Another good way to get quest variables to the mod developer is to send them your saved game files; although, save game files are more difficult to work with.  For example, you can get before and after variables in a single ConSkrybe log file, ConSkrybe log files are text based making them viewable by everyone, and copy/paste/comparison of a ConSkrybe log file is significantly easier than save game files.
+
 #Making a Clean Save#
 If you don't want all of the background information you can skip down to the **How to Clean** section.
 ##A Word of Warning##
