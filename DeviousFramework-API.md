@@ -1,9 +1,9 @@
-#API General Functions#
-##GetModVersion()##
+# API General Functions
+## GetModVersion()
 <Pre>|-----------------------------------------------------------------------------------|
 String GetModVersion()</Pre>
 Returns the version string for the mod.
-##IsPlayerCriticallyBusy()##
+## IsPlayerCriticallyBusy()
 <Pre>Bool IsPlayerCriticallyBusy(Bool bIncludeBleedout)
 bIncludeBleedout: Optional. Default to true. If false the player will not be
                   considered busy during the bleedout time regardless of whether
@@ -11,7 +11,7 @@ bIncludeBleedout: Optional. Default to true. If false the player will not be
 </Pre>
 Note: Detecting that the player is in bleedout is a bit of a best guess right now so use with caution.
 This checks if the player is involved in something that should not be interrupted. Primarily it checks if the player is involved in any scene and it does so by checking if the player's controls are locked. This will include sex, dialog scenes, and bleedout.
-##SceneStarting()##
+## SceneStarting()
 <Pre>Int SceneStarting(String szSceneName, Int iSceneTimeout, Int iWaitMs)
 szSceneName: Any short unique name to give the scene.
 iSceneTimeout: The amount of time in seconds to wait before automatically
@@ -22,37 +22,37 @@ Returns FAIL(-1) if another scene is running even after the wait period is over.
 Returns SUCCESS(0) if the scene lock can be locked for this scene.
 </Pre>
 This function sets a flag to "lock" the scene.  This "lock" flag should be used to prevent multiple scenes from different mods running at the same time.  If the scene "lock" flag is already in use by another mod this function will return FAIL, indicating a new scene should not start.
-##SceneDone()##
+## SceneDone()
 <Pre>SceneDone(String szSceneName)
 szSceneName: This must be the same name given in the SceneStarting() call.
 </Pre>
 This function is used to release the scene "lock" flag indicating that a scene is done.  The "lock" flag can be automatically released if the timeout from the SceneStarting() function call expires.
-##GetCurrentScene()##
+## GetCurrentScene()
 <Pre>String GetCurrentScene()
 Returns the string name given in the most recent call to SceneStarting().
 Returns "" if the timeout has expired or SceneDone() has been called since.
 </Pre>
 Returns the name of the scene the DFW mod has it's scene "lock" flag locked for.
-##Block&lt;Stat>Regen()##
+## Block&lt;Stat>Regen()
 <Pre>BlockHealthRegen()
 BlockMagicaRegen()
 BlockStaminaRegen()
 These functions require no paramenters.</Pre>
 When a player is enslaved sometimes it is unrealistic and detrimental to the enslavement for her to regenerate health, magica, and stamina at her normal (out of combat) rate. What good is it to punish a player with a whipping if she fully recovers in a few seconds? Calling these functions will significantly inhibit the player's regeneration of her stats, while not preventing the regeneration entirely.
 Each stat will be inhibited until the corresponding "Restore" function is called. The restore function must be called once for each time the block function is called. Thus, if two mods have health blocked it will not be restored until both mods call the restore function.
-##Disable&lt;Stat>()##
+## Disable&lt;Stat>()
 <Pre>DisableMagicka(Bool bDisable)
 DisableStamina(Bool bDisable)
 bDisable: Optional. Default to true. If false the stat will be re-enabled instead.</Pre>
 These functions are similar to to BlockMagickaRegen() and BlockStaminaRegen() except that they take away all of the player's Magicka or Stamina and reduce all regeneration of that stat.
-##Restore&lt;Stat>Regen()##
+## Restore&lt;Stat>Regen()
 <Pre>RestoreHealthRegen()
 RestoreMagicaRegen()
 RestoreStaminaRegen()
 These functions require no paramenters.</Pre>
 Restores the player to her normal regeneration rates. These functions must be called once for each time the corresponding "Block" function is called.
 See [Block&lt;Stat>Regen()](#blockstatregen) for further details.
-##Block&lt;Control>()##
+## Block&lt;Control>()
 <Pre>BlockFastTravel()
 BlockMovement()
 BlockFighting()
@@ -65,7 +65,7 @@ BlockJournal()
 These functions require no paramenters.</Pre>
 The game has a number of functions that block various controls the player normally has access to.  A lot of mods will enable and disable these controls on their own; however, this causes the situation where one mod will diable the control while another mod will enable it without knowing whether the first wants it to remain disabled.<Br>
 Having access to these features centralized allows us to keep track of how many mods have blocked each of these controls.  Controls will not be unblocked until all mods keeping them blocked have reported that is no longer necessary.
-##Restore&lt;Control>()##
+## Restore&lt;Control>()
 <Pre>RestoreFastTravel()
 RestoreMovement()
 RestoreFighting()
@@ -78,8 +78,8 @@ RestoreJournal()
 These functions require no paramenters.</Pre>
 See [Block&lt;Control>()](#blockcontrol) for further details.
 
-#API Master Functions#
-##Constants: Master distances (MD_)##
+# API Master Functions
+## Constants: Master distances (MD_)
 <Table>
    <Tr>
       <Td>MD_NONE</Td>
@@ -108,7 +108,7 @@ See [Block&lt;Control>()](#blockcontrol) for further details.
    <Tr>
 </Table>
 
-##Constants: Action Permissions (AP_)##
+## Constants: Action Permissions (AP_)
 <Table>
    <Tr>
       <Td>AP_NONE</Td>
@@ -161,7 +161,8 @@ See [Block&lt;Control>()](#blockcontrol) for further details.
       <Td>All permissions are allowed. No permissions are blocked.</Td>
    </Tr>
 </Table>
-##GetMaster()##
+
+## GetMaster()
 <Pre>Actor GetMaster(Int iMasterDistance, Int iInstance)
 iMasterDistance: Optional. Default to MD_ANY. Whether a nearby or distant Master
                  should be considered. Currently only MD_DISTANT is supported.
@@ -171,7 +172,7 @@ iInstance: Optional. Default to 1. Can be used in subsequent calls to get differ
            yet supported.
 Returns None if no mod has registered that the player has a Master.
 Returns the actor that has been registered as controlling the player.</Pre>
-##GetMasterMod()##
+## GetMasterMod()
 <Pre>String GetMasterMod(Int iMasterDistance, Int iInstance)
 iMasterDistance: Optional. Default to MD_ANY. Whether a nearby or distant Master
                  should be considered. Currently only MD_DISTANT is supported.
@@ -181,7 +182,7 @@ iInstance: Optional. Default to 1. Can be used in subsequent calls to get differ
            yet supported.
 Returns "" if no mod has registered that the player has a Master.</Pre>
 Upon registering an actor as the player's Master the registering mod is required to provide a string to identify itself, "DFW" for example. This is the string returned. The purpose of this is for a mod to check if one of it's features is controlling the player.
-##SetMaster()##
+## SetMaster()
 <Pre>Int SetMaster(Actor aNewMaster, String szMod, Int iPermissions,
               Int iMasterDistance, Bool bOverride)
 aNewMaster: The actor who should be registered as controlling the player.
@@ -204,7 +205,7 @@ If a Master is cleared this way, a New Master Event will be generated to notify 
 Warning: Some mods may not handle this New Master Event so check that enslavement is allowed before overriding a current Master.<Br>
 If the permissions include <Code>AP_SEX</Code> the player may be stopped at any time for sex from other mods. Make sure your Master's behaviour accounts for this.<Br>
 If the permissions include <Code>AP_ENSLAVE</Code> enslavement by your mod may be terminated by another mod taking control of the the player. Make sure your mod accounts for this by handling the New Master Event.
-##ClearMaster()##
+## ClearMaster()
 <Pre>Int ClearMaster(Actor aMaster, Bool bEscaped=False)
 aMaster: The actor to be cleared as the player's Master.
 bEscaped: Whether the player has escaped or was released.
@@ -214,7 +215,7 @@ Returns SUCCESS(0) if the actor was registered as the player's Master and has be
                    cleared.</Pre>
 Clears the specified actor indicating he is no longer controlling the player. The actor must be specified to help prevent mods from clearing Masters registered by other mods without authorization.<Br>
 Note: No event is generated when a Master is cleared this way.  (Should this change?)<Br>
-##ChangeMasterDistance()##
+## ChangeMasterDistance()
 <Pre>Int ChangeMasterDistance(Actor aMaster, Bool bMoveToDistant, Bool bOverride)
 aMaster: The Master who is being changed.
 bMoveToDistant: Optional. Default True. Whether the Master should now be considered
@@ -231,19 +232,19 @@ Returns WARNING(1) if a previous Master existed at the specified distance but th
                    Master was successfully registered.
 Returns SUCCESS(0) if the Master can be moved to the new distance.</Pre>
 Updates the distance associated with the Master. For example, if a Master is keeping the player on a leash (a nearby Master) and he unlocks the leash allowing the player to wander off and explore (a distant Master) the Master should be changed from nearby to distant.
-##AddPermission()##
+## AddPermission()
 <Pre>AddPermission(Actor aMaster, Int iPermissionMask)
 aMaster: The master whose permissions are being changed.
 iPermissionMask: The actions that will now be allowed by the Master.</Pre>
 Changes the set of actions permitted by the specified Master to now allow the specified actions.<Br>
 See the [Actor Permission Flags](#constants-action-permissions-ap_) for further details.
-##RemovePermission()##
+## RemovePermission()
 <Pre>RemovePermission(Actor aMaster, Int iPermissionMask)
 aMaster: The master whose permissions are being changed.
 iPermissionMask: The actions that will no longer be allowed by the Master.</Pre>
 Changes the set of actions permitted by the specified Master to no longer allow the specified actions.<Br>
 See the [Actor Permission Flags](#constants-action-permissions-ap_) for further details.
-##IsAllowed()##
+## IsAllowed()
 <Pre>Bool IsAllowed(Int iAction)
 iAction: The AP_ constant mask of the action(s) in question.
 Returns False if a nearby or distant Master has been registered indicating that the
@@ -252,8 +253,8 @@ Returns True if no such registration has been made.</Pre>
 If multiple actions are specified in the action mask it will return False if any of the actions are forbidden.<Br>
 See the [Actor Permission Flags](#constants-action-permissions-ap_) for further details.
 
-#API Player Status Functions#
-##Constants: Naked Status (NS_)##
+# API Player Status Functions
+## Constants: Naked Status (NS_)
 <Table>
    <Tr>
       <Td>NS_NAKED</Td>
@@ -301,7 +302,8 @@ See the [Actor Permission Flags](#constants-action-permissions-ap_) for further 
       <Td>A mask for all permutations that cover the chest above, not including naked clothing.</Td>
    </Tr>
 </Table>
-##GetNakedLevel()##
+
+## GetNakedLevel()
 <Pre>Int GetNakedLevel()
 Returns a Naked Status (NS_) constant indicating the player's current naked level.</Pre>
 Note: This mod has the concept of chest and waist coverings. These concepts are based on information from the following web page which attempts to to standardize clothing worn on specific slots: 46 & 56 for chest and 49 & 52 for waist. These slots conflict a little with devious devices; however, they only apply to clothing, which shouldn't have the devious keyword. These slots can also be adjusted in the MCM menu if the player frequently wears clothing from a mod that doesn't follow these standards.<Br>
@@ -311,7 +313,7 @@ The following web page is a good instruction manual for how to change the body s
 2. In the Creation Kit's "Armor" section under Items<Br>
 3. In the Creation Kit's "ArmorAddon" section under Items<Br>
 <http://wiki.tesnexus.com/index.php/Skyrim_bodyparts_number>
-##IsPlayerBound()##
+## IsPlayerBound()
 <Pre>Bool IsPlayerBound(Bool bIncludeHidden, Bool bOnlyLocked)
 bIncludeHidden: Optional. Default False. Whether or not to include restraints covered
                 by clothing.
@@ -324,49 +326,49 @@ Trigger Keywords: All keywords from the individual functions below + zad_Devious
 Hidden by chest coverings: Chastity Bra, Nipple Clamps, Nipple Piercings<Br>
 Hidden by waist coverings: Chastity Belt, Vaginal Piercings<Br>
 Hidden by full body coverings: All above + Corset, Harness
-##IsPlayerArmLocked()##
+## IsPlayerArmLocked()
 <Pre>Bool IsPlayerArmLocked()</Pre>
 Are the player's arms locked in such a way as to be restrictive? Simply wearing cuffs that are not locked together should not register as being arm locked.<Br>
 Trigger Keywords: zad_DeviousArmbinder, zad_DeviousYoke, zbfWornYoke, zbfWornWrist
-##IsPlayerBelted()##
+## IsPlayerBelted()
 <Pre>Bool IsPlayerBelted()</Pre>
 Is the player wearing a chastity belt?<Br>
 Trigger Keywords: zad_DeviousBelt, zbfWornBelt
-##IsPlayerCollared()##
+## IsPlayerCollared()
 <Pre>Bool IsPlayerCollared()</Pre>
 Is the player wearing a collar?<Br>
 Trigger Keywords: zad_DeviousCollar, zbfWornCollar
-##IsPlayerGagged()##
+## IsPlayerGagged()
 <Pre>Bool IsPlayerGagged()</Pre>
 Is the player wearing a gag?<Br>
 Trigger Keywords: zad_DeviousGag, zbfWornGag
-##IsPlayerHobbled()##
+## IsPlayerHobbled()
 <Pre>Bool IsPlayerHobbled()</Pre>
 Are the player's feet locked in such a way as to be restrictive? Simply wearing cuffs that are not locked together should not register as being hobbled.<Br>
 Trigger Keywords: zad_DeviousBoots, zbfWornWrist (with zbfEffectNoMove or zbfEffectSlowMove), zad_DeviousLegCuffs (with zbfEffectNoMove or zbfEffectNoSprint or zbfEffectSlowMove)
-##GetBdsmFurniture()##
+## GetBdsmFurniture()
 <Pre>ObjectReference GetBdsmFurniture()
 Returns None if the player is not sitting on any BDSM furniture.</Pre>
 If the player is sitting on any ZAZ furniture (keyword zbfFurniture) a reference to the furniture will be returned.
-##SetBdsmFurnitureLocked()##
+## SetBdsmFurnitureLocked()
 <Pre>SetBdsmFurnitureLocked(Bool bLocked)
 bLocked: Optional. Default True. Whether the furniture is being locked (or unlocked).</Pre>
 Sets whether the ZAZ BDSM furniture (keyword zbfFurniture) the player is sitting in is locked. This mod attempts to disable the player's inventory when locked into BDSM furniture.
-##GetVulnerability()##
+## GetVulnerability()
 <Pre>Int GetVulnerability(Actor aActor)
 aActor: Optional. Default player. Only vulnerability for the player is supported.
 Returns a value (0 - 100) of how vulnerable the player is.</Pre>
 This is determined by adding a vulnerability for a number of individual items based on how much they are configured in the MCM menu.<Br>
 Naked/Partially Covered, Collared, Arms Locked, Gagged, Other Restraints, Leashed, Night Time<Br>
 Other Restraints include: Hobble/Boots/Leg Cuffs, Arm Cuffs/Gloves, Visible Belt/Vaginal Piercings, Blindfold/Hood, Visible Bra/Nipple Clamps/Piercings, Visible Corset/Harness, Full Bondage Suit
-##GetWeaponLevel()##
+## GetWeaponLevel()
 <Pre>Int GetWeaponLevel()
 Returns the weapon level of weapons or spells the player currently has equipped.</Pre>
 The intent of this function is to evaluate a character's (player or NPC) equipped weapons based on their level.  For instance a level 50 player wielding an Iron Dagger should report a rather low value, while a first level character wielding the same weapon would report a more reasonable value.<Br>
 This is meant to tie into the confidence level of NPCs; however, clearly evaluating a weapon's strength has turned out to be more difficult than expected.  While this function should be developed to reliably identify if the player has weapons or offensive spells equipped, it may be quite some time before the "effectiveness" of the weapons reported by this function is reliable.
 
-#API Nearby Actor Functions#
-##Constants: Actor Flags (AF_)##
+# API Nearby Actor Functions
+## Constants: Actor Flags (AF_)
 <Table>
    <Tr>
       <Td>AF_ESTIMATE</Td>
@@ -436,7 +438,8 @@ Or this actor is wearing a Collar, Corset, Harness, Arm Binder, Yoke, or Bondage
       <Td>A flag to encompass all types of actors (submissive and dominant) that are involved in BDSM in some way: submissives, slaves, owners, and slave traders.</Td>
    </Tr>
 </Table>
-##GetNearbyActorList()##
+
+## GetNearbyActorList()
 <Pre>Form[] GetNearbyActorList(Float fMaxDistance, Int iIncludeFlags,
                                Int iExcludeFlags)
 fMaxDistance: Optional. Default 0-Any Distance. The maximum distance from the player
@@ -447,12 +450,12 @@ iIncludeFlags: Optional. Default 0-All Flags.
 iIncludeFlags: Optional. Default 0-No Flags.
                Only return actors whose AF_ flags do not match these.</Pre>
 This returns an array of forms, each of which is an actor in the nearby actors list whose flags match the specified conditions.
-##GetNearbyActorFlags()##
+## GetNearbyActorFlags()
 <Pre>Int[] GetNearbyActorFlags()</Pre>
 Returns an array of actor flags matching actors returned from the last call to GetNearbyActorList()<Br>
 For any call to get a nearby actor list the set of flags for all actors returned is saved. Calling this function returns a list of actor flags matching the actors returned in the most recent call to get the nearby actor list.<Br>
 Warning: There can easily be a race condition where another mod makes a call to get a nearby actor list before your mod gets a chance to get the nearby actor flags. This mechanism needs to be improved. For now, at least make sure the two lists are the same size.
-##GetRandomActor()##
+## GetRandomActor()
 <Pre>Actor GetRandomActor(Float fMaxDistance, Int iIncludeFlags, Int iExcludeFlags)
 fMaxDistance: Optional. Default 0-Any Distance. The maximum distance from the player
               to get actors for. Note distance is already limited by the nearby actor
@@ -462,7 +465,7 @@ iIncludeFlags: Optional. Default 0-All Flags.
 iIncludeFlags: Optional. Default 0-No Flags.
                Only return actors whose AF_ flags do not match these.</Pre>
 Return a random actor from the nearby actor list whose flags match the specified conditions.
-##GetNearestActor()##
+## GetNearestActor()
 <Pre>Actor GetNearestActor(Float fMaxDistance, Int iIncludeFlags, Int iExcludeFlags)
 fMaxDistance: Optional. Default 0-Any Distance. The maximum distance from the player
               to get actors for. Note distance is already limited by the nearby actor
@@ -472,19 +475,19 @@ iIncludeFlags: Optional. Default 0-All Flags.
 iIncludeFlags: Optional. Default 0-No Flags.
                Only return actors whose AF_ flags do not match these.</Pre>
 Return the actor from the nearby actor list who is nearest to the player and whose flags match the specified conditions.
-##IsActorNearby()##
+## IsActorNearby()
 <Pre>Bool IsActorNearby(Actor aActor)
 aActor: The actor to check.</Pre>
 Checks if the specified actor is nearby (in the nearby actors list).
-##GetPlayerTalkingTo()##
+## GetPlayerTalkingTo()
 <Pre>Actor GetPlayerTalkingTo()
 Returns None if no actor is speaking with the player.
 Returns the actor the player is speaking with.</Pre>
 This has always been a bit of a problem because there is only an interface to check if an NPC is speaking with the player. All nearby actors are checked. Some implementations check all actors in the same area as the player. Some also check all actors in all surrounding areas. This implementation checks all actors in the nearby actor list. Only time and extensive use will tell if this implementation is effective.
 Be wary. This feature is likely to be faster than most but it may not be accurate 100% of the time.
 
-#API Leash Functions#
-##Constants: Leash Style (LS_)##
+# API Leash Functions
+## Constants: Leash Style (LS_)
 <Table>
    <Tr>
       <Td>LS_AUTO</Td>
@@ -503,17 +506,17 @@ Be wary. This feature is likely to be faster than most but it may not be accurat
    </Tr>
 </Table>
 
-##SetLeashTarget()##
+## SetLeashTarget()
 <Pre>SetLeashTarget(ObjectReference oLeashTarget)
 oLeashTarget: The actor or object to leash the player to.
 oLeashTarget: Set this to None to unleash the player.</Pre>
 Starts the Devious Framework leash feature keeping the player leashed to the specified actor or object.
 If being leashed to a nearby actor the actor should probably be registered as the player's Master prior to doing so.
-##SetLeashLength()##
+## SetLeashLength()
 <Pre>SetLeashLength(Int iLength)
 iLength: The distance the player can move before she is jerked back.</Pre>
 Sets the distance the player can move from the leash target before she is jerked back.
-##YankLeash()##
+## YankLeash()
 <Pre>YankLeash(Float fDamageMultiplier, Int iOverrideLeashStyle, Bool bInterruptScene)
 fDamageMultiplier: Optional. Default 1-Standard Damage. A value to modify how much
                    damage the leash does. Standard leash damage is normally set by
@@ -526,7 +529,7 @@ bInterruptScene: Optional. Default True.  Specifies whether sex, conversation, o
                  other scenes should be interrupted. Not supported.</Pre>
 Jerks the player toward the leash target. This will damage the player and cause her some disorientation.<Br>
 It can be used as a form of punishment, to rough up the player a little, or to gain an advantage in combat.
-##YankLeashWait()##
+## YankLeashWait()
 <Pre>Int YankLeashWait(Int iTimeoutMs)
 iTimeoutMs: The maximum time in milliseconds to wait before returning.
 Returns FAIL(-1) if the function has waited the maximum amount of time but there is
@@ -536,8 +539,8 @@ Yanking the player's leash, starting a conversation, and performing a scene shou
 The leash yanking feature can have delays of 0.25 - 0.5 seconds to improve the realism of the leash.  The wait duration should be at least 500 ms.
 See [Leash Styles](#constants-leash-style-ls_) for further details.
 
-#API NPC Disposition#
-##GetActor&lt;Disposition>()##
+# API NPC Disposition
+## GetActor&lt;Disposition>()
 <Pre>Int GetActorAnger(Actor aActor, Int iMinValue, Int iMaxValue, Bool bCreateAsNeeded)
 Int GetActorConfidence(Actor aActor, Int iMinValue, Int iMaxValue,
                        Bool bCreateAsNeeded)
@@ -556,7 +559,7 @@ Returns -1 if the actor's value hasn't been set and iMinValue is -1.</Pre>
 In order to keep NPC behaviour consistent across encounters these functions can be used to "register" actors with the system and keep track of their anger toward the player, their confidence toward the player, how dominant an individual each one is, and how interested they are in the player.  Once an NPC is registered with the system, his disposition toward the player can be increased or decreased using the [IncActor&lt;Disposition>()](#incactordisposition) functions.<Br>
 This system cannot store information about all NPCs the player meets. These functions should only be used with key NPCs that are interacting with the player.  At the very least, <Code>bCreateAsNeeded</Code> should be <Code>False</Code> for NPCs who are not known to be significant NPCs.
 
-##IncActor&lt;Disposition>()##
+## IncActor&lt;Disposition>()
 <Pre>Int Function IncActorAnger(Actor aActor, Int iDelta, Int iMinValue, Int iMaxValue,
                            Bool bCreateAsNeeded)
 Int Function IncActorConfidence(Actor aActor, Int iDelta, Int iMinValue,
@@ -578,13 +581,13 @@ Returns -1 if the actor's value hasn't been set and iMinValue is -1.</Pre>
 These functions can be used to increase or decrease the NPC's various disposition values.<Br>
 See [GetActor&lt;Disposition>()](#getactordisposition) for further details.
 
-#API Outgoing Events#
-##DFW_NewMaster##
+# API Outgoing Events
+## DFW_NewMaster
 <Pre>ModEvent DFW_NewMaster(String szOldMod, Actor aOldMaster)
 szOldMod: The old mod that managed the Master who used to control the player.
 aOldMaster: The Master who used to control the player but has been replaced.</Pre>
 This event is sent out when a mod registers a new Master (nearby or distant) in a place where there was already an existing Master. It is sent to identify the old Master has been replaced. Any mod that registers a Master allowing the <Code>AP_ENSLAVE</Code> permission must handle this event.
-##DFW_NearbyActor##
+## DFW_NearbyActor
 <Pre>ModEvent DFW_NearbyActor(Int iFlags, Actor aActor)
 iFlags: These are the AF_ flags that describe the new nearby actor.
 aActor: This is the new actor that has been detected nearby.</Pre>
