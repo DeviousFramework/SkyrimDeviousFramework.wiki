@@ -1,4 +1,4 @@
-#Table of Contents#
+# Table of Contents
 **This Page**<Br>
 **[Mod Description](#mod-description)**<Br>
 **[Reasons](#reasons)**<Br>
@@ -29,12 +29,12 @@
 **[Things I Learned: Reporting Quest Variables](Things-I-Learned#reporting-quest-variables)**<Br>
 **[Things I Learned: Making a Clean Save](Things-I-Learned#making-a-clean-save)**<Br>
 
-#Mod Description#
+# Mod Description
 This mod is intended to support other mods that want to make use of devious devices and help them co-ordinate between each other.
 Additionally it is intended to help mod developers understand good processes for developing mods and writing papyrus scripts.
 Because there is such a vast number of features involved in writing scripts and implementing a mod this mod and it's documentation will also cover a great deal of topics. As such the documentation will be separated into quite a few sections. Many "features of the mod" will exist only in the documentation, such as "things I've learned" and examples of how to write scripts.
 This mod was built specifically to work with the [Deviously Enslaved Continued mod](http://www.loverslab.com/files/file/2414-deviously-enslaved-continued); however, I hope that many mod developers will find it useful.
-#Reasons#
+# Reasons
 1. While looking into the Deviously Enslaved mod I found it was checking <Code>IsPlayerEnslaved(DCUR_SLUT_COLLAR) & IsPlayerEnslaved(SD+) & IsPlayerEnslaved(MARIA_EDEN) & IsPlayerEnslaved(DARKWIND_SLAVE_FACTION)</Code> ... There are well over a dozen such checks that need to be made. And there are dozens of other mods that would also need to make all of these same checks. Each time a new slavery mod is created all such mods would need to be updated to work with it. And the Deviously Enslaved mod only needs to check a few things: Is the player enslaveable? Can the mod use the player for sex? and Will adding restraints cause trouble for other mods? Using a generic "IsPlayerEnslaved()" function doesn't specifically answer these questions as well as it should.
 2. ZAZ Animation Pack has done a fair bit of work in this area. It has a faction to identify if the player is enslaved. If all of the mods (Devious Cursed Loot, SD+, Maria Eden, Darkwind Island) set this flag properly, Deviously Enslaved would only need to make one check. <Code>IsPlayerInZazSlaveryFaction()</Code>. I don't know the reason many of the mods don't use the ZAZ Animation Pack interface. Perhaps it is not documented well enough or its existence is not know widely enough. While use of the interfaces provided by ZAZ would improve things greatly, it still has some shortcomings:<Br>
 2-a) It only keeps track of player slavery. Just because the player is enslaved doesn't mean she is not available for further slavery (purchased for example). And the player being a slave doesn't tell us if she is off limits for sex.<Br>
@@ -47,7 +47,7 @@ This mod was built specifically to work with the [Deviously Enslaved Continued m
 9. While this was not a reason for my developing the mod, I created a periodic spell to keep track of nearby actors. I don't know whether this is a fast enough process to really be usable mainstream; however, I have not had any trouble with it and it may turn out to be quite useful.
 10. While this was not a reason for my developing the mod, I created a leash interface as a bit of an experiment. I know there are other leash system out there (Devious Integration, Prison Overhaul) but I have yet to find one I am happy with. Some of the problems I've found is the leash holder will follow the player (rather than the other way around). The player is "compelled" into walking toward the leash holder. And there is no visible indication of the leash. I have tried to address these issues with my leash but more than that, it would be nice to centralize leash functions into one place. The MCM could allow the player to select what style of leash they like, Devious Integration, Prison Overhaul, basic teleport, or drag and jerk. And this style could be used by most of the features in other mods.
 
-#Main Features#
+# Main Features
 **Masters:** This mod allows other mods to keep track of two "Masters" or actors controlling the player, nearby and distant Masters. Hopefully this will prevent mods from acting spontaneously on the player when they are already involved in a separate quest or scene.<Br>
 **Allowed Sex/Enslavement:** In addition to keeping track of Masters this mod allows other mods to keep track of whether sex, enslavement, adding restraints, or dressing is allowed.<Br>
 **Nearby Actors:** This mod keeps track of nearby actors and some basic information about their status (slaves, slavers, children, guards, etc.)<Br>
@@ -60,7 +60,7 @@ The disposition values that I intend to store are: Anger toward the player; Conf
 **Individual Feature Use:** Since a lot of these features are new, experimental, and possibly controversial, I've tried to set them up such that every feature can be enabled or disabled individually in the MCM menu.<Br>
 **Script Advice:** For those who are not experienced in software development this is a collection of things I have learned, recommended scripting practices, and example scripts.<Br>
 
-#Mod Content#
+# Mod Content
 **Quest _dfwDeviousFramework:** There is only one quest for this mod. Other than the player alias the quest only exists to run the scripts.<Br>
 **Player Alias:** In the quest is a player alias. This is needed for the MCM menu to work, but it also catches events that are triggered by the player. This includes equipment changes, loading the game, and bleedout. Loading the game is important to make sure all of the scripts are up to date each time.<Br>
 **Script dfwDeviousFramework.psc:** This is the main script for the mod. It has a polling interval (an <Code>OnUpdate()</Code> event) which: updates the player's status on equipment changes; manages the leash; casts the nearby actor detection spell; and cleans up the nearby actor list. This script is also the main API for the features of the module. If you want to use this module see the features related to this script.<Br>
@@ -74,6 +74,6 @@ The disposition values that I intend to store are: Anger toward the player; Conf
 **Projectile _dwfLeashProjectile:** This is a visual representation of the leash sent from the leash point to the player. This could be improved to look like a rope or chain but since I don't know how to do that I plan to leave it as a rudimentary small red blob based on the <Code>AuraWhisperProjectile.nif</Code>. Some other existing projectiles have been considered but there are certainly many that haven't been tried. The speed, range, and other options can also be adjusted for a better look but for now it is not too bad.<Br>
 **Spell _dfwLeashSpell:** This spell casts the leash from the leash point to the player. It is cast from the mod's main script every poll. It must be cast from the leash point to the player since the same spell cast by the player would travel in the direction the player is facing and cannot be directed otherwise.<Br>
 
-#Support Mod#
+# Support Mod
 There is a support mod that accompanies this mod.<Br>
 It consists of a way to test the leash mechanism.  Additionally, there are a couple of options attempting to improve interaction with other mods.
