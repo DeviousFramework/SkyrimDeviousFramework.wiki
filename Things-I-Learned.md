@@ -1,4 +1,4 @@
-#Threading and Mutexes#
+# Threading and Mutexes
 I planned to add a set of mutex functions to the Devious Framework (DFW) utility script; however, I have since learned accessing external scripts (i.e. the DFW utility script) behaves more or less like a remote function call, releasing the lock execution of the current thread.<Br>
 More information can be found on the [Papyrus Threading Notes](http://www.creationkit.com/index.php?title=Threading_Notes_(Papyrus)) web page.<Br>
 Script instances are generally thread safe.  No functions or events can run and no properties can be accessed concurrently.  However, there is still a need for mutexes.  While code cannot run concurrently a function may begin to execute and then perform a remote function call, allowing other code in the script to run before the function returns to what is was doing.<Br>
@@ -78,12 +78,12 @@ Function MutexRelease(Int iMutex)
    EndIf
 EndFunction
 </Pre>
-#ZaZ Player Slavery#
+# ZaZ Player Slavery
 The ZaZ Animation Pack has a number of features that help co-ordinate mods keeping track of player slavery.  There are three that I have learned about and I will describe them in this section with sample code.  Whether there are more or not, I am not sure.<Br>
 Note: From what I understand there are two main ZaZ Animation Pack files for working with the player as a slave, zbfSlaveControl.psc, and zbfSlaveActions.psc.  The slave control file focuses on identifying slaves and masters while the slave action file is more related to animations and applying restraints and devices.<Br>
 Note: If using the Devious Framework mod it will attempt to perform this registration automatically.<Br>
 There are also some more complicated functions for "borrowing", "returning", "pausing", and "resuming" the slave; however, I am not as confident in describing those functions and will not try to.
-##Marking the Player as a Slave##
+## Marking the Player as a Slave
 The zbfSlaveControl has a faction for identifying slaves:
 <Pre>; Please use the api functions to detect the actual state of the slave.
 ; (For rationale, see http://www.creationkit.com/GetFactionRank_-_Actor)
@@ -103,7 +103,7 @@ Faction Property zbfFactionSlave Auto
 </Pre>
 While checking the faction rank can use the generic faction functions, for marking the player (or another actor) as a slave an API function is provided.<Br>
 There are also some more complicated functions for "borrowing", "returning", "pausing", and "resuming" the slave; however, I am not as confident in describing those functions and will not try to.
-##Identifying Slave Owners and Traders##
+## Identifying Slave Owners and Traders
 The zbfSlaveControl has a few factions for identifying slave owners and traders:
 <Pre>; Indicates that the actor is a master to a slave.
 ;
@@ -126,7 +126,7 @@ Faction Property zbfFactionPlayerMaster Auto
 Faction Property zbfFactionSlaver Auto
 </Pre>
 From what I understand generic faction functions can be used for working with these three factions.
-##Sample Code##
+## Sample Code
 Here is some example code for registering the player as a slave with the ZaZ Animation Pack mod:
 <Pre>
 Actor _aPlayer
@@ -155,7 +155,7 @@ Function FreePlayer(Actor aMaster, Bool bEscaped)
    EndIf
 EndFunction
 </Pre>
-##Events from the ZaZ Animation Pack##
+## Events from the ZaZ Animation Pack
 The ZaZ Animation Pack mod also sends out events when an actor is enslaved, or released:
 <Pre>RegisterForModEvent("zbfSC_EnslaveActor", "OnEnslaveActor")
 RegisterForModEvent("zbfSC_FreeSlave", "OnFreeSlave")
@@ -192,7 +192,7 @@ Event ActorFreed(Form oActor, String szMod)
    EndIf
 EndEvent
 </Pre>
-#ZaZ Animation Pack - Animations#
+# ZaZ Animation Pack - Animations
 Trying out the leash game feature of the DFW Support mod you'll notice an animation where the slaver approaches the player, bends a little, and is clearly doing something to the player.  Trying out the BDSM furniture features of the DFW Support mod you'll notice an animation where various NPCs approach the player in BDSM furniture, bend a little, and appear to do something to the player or the furniture.  These are both animations for the ZaZ Animation Pack and I expect some people may be interested in how to perform these animations.<Br>
 Note that these two animations are not interchangeable.  When in furniture the furniture animation must be used.  When not in furniture the regular animation must be used.  I suggest making a generic function that detects whether the player is in furniture and the starts the appropriate animation.<Br>
 Here is the code that I use:<Br>
@@ -281,7 +281,7 @@ Function ActorSitStateWait(Actor aActor, Int iMaxWaitMs=1500)
    EndWhile
 EndFunction
 </Pre>
-#Devious Devices#
+# Devious Devices
 Eventually I would like to support both ZaZ Animation Pack devices and Devious Devices; however, since devices are not the main focus of the mod I had to start with one and focus more of my time on other aspects of the mod.  For now I have been focusing on working with a limited set of Devious Devices, primarily because I could not figure out how to lock ZaZ Animation Pack devices.<Br>
 Even though I am not using ZaZ Animation Pack devices I am using the ZaZ Animation Pack animations to apply Devious Devices.  See the section above for more details.<Br>
 Devious Devices consist of two pieces of armour, an inventory device and a rendered device.<Br>
@@ -327,7 +327,7 @@ _qZadLibs.EquipDevice(_aPlayer, oInventoryCollar, oRenderedCollar, \
 _qZadLibs.RemoveDevice(_aPlayer, oInventoryGag, oRenderedGag, \
                        _qZadLibs.zad_DeviousGag)
 </Pre>
-#Reporting Quest Variables#
+# Reporting Quest Variables
 Sometimes it is necessary to get script and quest variables to mod authors.  This can be a bit of an involved process but it helps diagnose problems greatly.  There are four steps to getting this done:<Br>
 
 1. Make sure Papyrus Logging is turned on.  This is described in a number of places.  An Internet search should provide you with instructions.  Make sure your Skyrim.ini files has the following section:
@@ -355,31 +355,31 @@ Your papyrus log file containing log files from the most recent game where you p
 
 **Note:** Another good way to get quest variables to the mod developer is to send them your saved game files; although, save game files are more difficult to work with.  For example, you can get before and after variables in a single ConSkrybe log file, ConSkrybe log files are text based making them viewable by everyone, and copy/paste/comparison of a ConSkrybe log file is significantly easier than save game files.
 
-#Making a Clean Save#
+# Making a Clean Save
 If you don't want all of the background information you can skip down to the **How to Clean** section.
-##A Word of Warning##
+## A Word of Warning
 The makers of the Unofficial Skyrim patch advise against ever cleaning a save game file and I very much expect those developers know what they are talking about.  Unfortunately, I don't know their rationale behind this comment and I know that in some extreme circumstances my mod won't function correctly without a clean save.<Br>
 At this time I must continue to recommend a clean save for some upgrades (version 2.00 for example) and I don't know of a way around it.<Br>
 A quote from [Skyrim Unofficial Patch FAQ](http://afkmods.iguanadons.net/index.php?/topic/3581-frequently-asked-questions-about-the-project)<Br>
 "Do I need to do a clean save when upgrading?"<Br>
 "No! When upgrading one of the unofficial patches, you simply need to copy the new files in and overwrite the old ones. NEVER follow advice given by someone to do a "clean save". In Skyrim, there is no such thing. Performing one can lead to corrupting your save, and nobody really wants that."<Br>
-##Introduction##
+## Introduction
 A lot of places on the internet talk about "Clean Saves" but it is rarely explained what a clean save is.<Br>
 A save game file contains many things.  Of particular note are the scripts used by the mods.  In each save game there is a copy of each mod's "scripts" as well as all of the "script instances" actively in use.<Br>
 I use something called "Save Game Script Cleaner" (a.k.a. "SaveTool") to clean (and to look at) save game files:<Br>
 [http://www.nexusmods.com/skyrim/mods/52363](http://www.nexusmods.com/skyrim/mods/52363)<Br>
 Another tool in the community is [Savegame script scalpel](http://www.nexusmods.com/skyrim/mods/53045).  It looks like these might both be replaced by a newer tool called [ReSaver](http://www.nexusmods.com/skyrim/mods/76776) of SkyrimTools.<Br>
-##A Note About Scripts (for modders)##
+## A Note About Scripts (for modders)
 Looking at your save game files you will see the "Scripts" and "ScriptInstances" section of the saved game.  Unless I am mistaken, each script is separated into parts common to all instance of the script (i.e. "Scripts") and parts that need to be different for each instance of the script.<Br>
 The common part of each script is primarily the code, the behaviour of the script.  This is updated from the script's file on disk regularly.  Most likely when each game is loaded.<Br>
 The instance specific part of each script is primarily variables for each instance of the script.  Variables can change over time and each instance of the script needs to keep track of the values of its variables separately.  An important thing to understand is **these values are never updated**.  If new variables are added to a script, all script instances will pick up the new variable; however, (I believe) these variables will be initialized to 0, regardless of what their initial value in the script is.  Additionally, once these variables have a value in the script they are set until running code changes them.  Changing their initial values in the script will not affect values in instances of scripts that have already been created.<Br>
-##Reasons to Clean##
+## Reasons to Clean
 When a mod is uninstalled none of these scripts will be removed from the saved games.  Additionally, if a new version of the mod is installed all of the old versions of the script will still exist and in many cases the game will try to use the old script instances saved in the game.  While the game can handle the cases of mods disappearing as well as scripts and variables that don't exist by ignoring them, sometimes having the game attempt to use old information from a saved game can crash the game regularly, making the saved game file more or less unplayable.<Br>
 **Cleaning your save game files regularly removes old information from the file, greatly improving the stability of the saved game file.**<Br>
 Additionally, if a mod author has suggested that an upgrade requires a clean save, it is very likely that they have made a change to the scripts which they know won't be compatible with old information in a saved game file.  In this case the game may not crash, but the mod won't quite work as expected if your saved games aren't cleaned.<Br>
 In addition to scripts there are timers and a number of other things in the saved game file that can get out of date.<Br>
 Although game can be cleaned with the mod still installed, it is significantly easier to clean a mod that has been uninstalled.  The saved game cleaning tools have the ability to look for scripts and information for mods that are no longer in use and delete them all.  It is recommended to uninstall mods that need to be cleaned.<Br>
-##How to Clean##
+## How to Clean
 1. Download the [Save Game Script Cleaner](http://www.nexusmods.com/skyrim/mods/52363).<Br>
 2. Save your game under a new save.  Ideally this should be in a small indoor area and the area should not contain any features of the mod being uninstalled.<Br>
 3. Uninstall the mod(s) to be cleaned.<Br>
