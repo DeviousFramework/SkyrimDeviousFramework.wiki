@@ -1,5 +1,5 @@
-#Samples: General#
-##Accessing Quest Scripts##
+# Samples: General
+## Accessing Quest Scripts
 A lot of places will tell you to setup a quest property of type <Code>dfwDeviousFramework</Code> and give it a name, 
 e.g. <Code>_qDfw</Code>. When selecting a value only the Devious Framework quest will be available for selection. Once this is done any of the interfaces from this mod can be accessed in the following way: <Code>_qDfw.GetMaster(_qDfw.MD_CLOSE)</Code><Br>
 This method has some benefits and some drawbacks. If you do not know what you are doing this is the best way to access the framework.<Br>
@@ -21,7 +21,7 @@ Function SomeFunction()
 EndFunction
 </Pre>
 The problem with this method is the <Code>_qDfw</Code> variable should be set once and once only. <Code>GetQuest()</Code> is slow and it should not be called too many times. The best way to manage this is to set the _qDfw variable when the script is updated. Updating your script can be a little complicated, especially if you don't know what you are doing.<Br>
-##Updating Your Script##
+## Updating Your Script
 So you want to learn a good way to update your script, do you?<Br>
 The best time to update a script is when the game loads during the <Code>Event OnPlayerLoadGame()</Code> event. The trouble with this is quests do not receive <Code>OnPlayerLoadGame()</Code> events. Only players do. In order for a quest to receive this event you must create a player alias for the quest, attach a script to it and have that script catch the event.<Br>
 The devious framework does this with the <Code>dfwPlayerEvents.psc</Code> attached to it's player alias. Inside this script you will find the following code:
@@ -79,7 +79,7 @@ EndFunction
 </Pre>
 In this example the <Code>_qDfw</Code> variable was added to the script in version 2. It is initialized when a game is loaded that isn't running the latest version of the script. It can be initialized without changing any variables that were already set in version 1.<Br>
 If your script registers for an <Code>OnUpdate()</Code> event it can check the version number from that event rather than creating a player alias to catch the <Code>OnPlayerLoadGame()</Code> event. <Code>GetCurrentRealTime()</Code> is reset to zero each time "the game is launched". I'm not sure if launched means the current game is loaded or Skyrim is started from Windows. If the latter there may be some odd behaviour loading the game multiple times in a session without saving it but in general this may be a good way to detect if the game is loaded.
-##GetModVersion()##
+## GetModVersion()
 <Pre>
 Function SomeFunction()
    Debug.Notification("The Devious Framework mod is version: " + \
@@ -87,7 +87,7 @@ Function SomeFunction()
 EndFunction
 </Pre>
 
-##GetPlayerTalkingTo()##
+## GetPlayerTalkingTo()
 The Devious Framework uses this function to end the conversation if the player's leash is being yanked.
 <Pre>
 Function YankLeash()
@@ -99,7 +99,7 @@ Function YankLeash()
 EndFunction
 </Pre>
 
-##IsPlayerCriticallyBusy()##
+## IsPlayerCriticallyBusy()
 <Pre>
 Function SomeFunction()
    If (!_qDfw.IsPlayerCriticallyBusy(False))
@@ -111,7 +111,7 @@ Function SomeFunction()
 EndFunction
 </Pre>
 
-##BlockXxxRegen()##
+## BlockXxxRegen()
 <Pre>
 Function EnslavePlayer(Actor aNewMaster)
    If (_qDfw.IsAllowed(_qDfw.AP_ENSLAVE))
@@ -127,7 +127,7 @@ Function EnslavePlayer(Actor aNewMaster)
 EndFunction
 </Pre>
 
-##RestoreXXXRegen()##
+## RestoreXXXRegen()
 <Pre>
 Function ReleasePlayer(Actor aCurrMaster)
    ; Restore the player's stat regeneration after the enslavement has ended.
@@ -139,8 +139,8 @@ Function ReleasePlayer(Actor aCurrMaster)
 EndFunction
 </Pre>
 
-#Samples: Masters#
-##GetMaster()##
+# Samples: Masters
+## GetMaster()
 <Pre>
 Function HarassThePlayer()
    ; We don't want to harass the player if there she has a Master nearby.
@@ -152,7 +152,7 @@ Function HarassThePlayer()
 EndFunction
 </Pre>
 
-##GetMasterMod()##
+## GetMasterMod()
 <Pre>
 Function Safeword()
    ; Something is not working.  Clean up the mod.
@@ -176,7 +176,7 @@ Function Safeword()
 EndFunction
 </Pre>
 
-##SetMaster()##
+## SetMaster()
 <Pre>
 Function EnslavePlayer(Actor aNewMaster)
    If (_qDfw.IsAllowed(_qDfw.AP_ENSLAVE))
@@ -193,7 +193,7 @@ Function EnslavePlayer(Actor aNewMaster)
 EndFunction
 </Pre>
 
-##ClearMaster()##
+## ClearMaster()
 <Pre>
 ; The player has escaped from a nearby Master.
 Function PlayerEscaped(Actor aNearbyMaster)
@@ -202,13 +202,13 @@ Function PlayerEscaped(Actor aNearbyMaster)
 EndFunction
 </Pre>
 
-##ChangeMasterDistance()##
-##IsAllowed()##
+## ChangeMasterDistance()
+## IsAllowed()
 
-#Samples: Player Status#
+# Samples: Player Status
 
-#Samples: Nearby Actors#
+# Samples: Nearby Actors
 
-#Samples: Leash#
+# Samples: Leash
 
-#Samples: Outgoing Events#
+# Samples: Outgoing Events
