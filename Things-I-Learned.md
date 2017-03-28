@@ -381,13 +381,16 @@ In addition to scripts there are timers and a number of other things in the save
 Although game can be cleaned with the mod still installed, it is significantly easier to clean a mod that has been uninstalled.  The saved game cleaning tools have the ability to look for scripts and information for mods that are no longer in use and delete them all.  It is recommended to uninstall mods that need to be cleaned.<Br>
 ## How to Clean
 1. Download the [Save Game Script Cleaner](http://www.nexusmods.com/skyrim/mods/52363).<Br>
-2. Save your game under a new save.  Ideally this should be in a small indoor area and the area should not contain any features of the mod being uninstalled.<Br>
-3. Uninstall the mod(s) to be cleaned.<Br>
-4. Load the game and save it again under a new save.  I believe this marks missing scripts as "orphaned" in the save game file.<Br>
-5. In addition to loading the game and saving the game again it may help to wait for some time in game before saving.  This will clean up some of the timers that should no longer exist.  (2 - 24 hours maybe)<Br>
+2. Save your game under a new save.  Ideally this should be in a small indoor area with no one nearby and the area should not contain any features of the mod being uninstalled.<Br>
+3. [Optional]: For Devious Framework upgrade the mod to at least version 2.06 (or the latest version if possible).  Wait for initialization to complete.  This step may only be needed if you are encountering problems without it.<Br>
+4. For Devious Framework and DFW Support select "Shutdown Mod" from the MCM and wait (for maybe 10 - 60 seconds.  No message will appear).  Then save the game again under a new save.
+5. Uninstall the mod(s) to be cleaned.<Br>
+6. Load the game and save it again under a new save.  I believe this marks missing scripts as "orphaned" in the save game file.<Br>
+5. In addition to loading the game and saving the game again it may help to wait for some time in game before saving.  This will clean up some of the timers that should no longer exist.  (2 - 24 hours or 10 - 60 seconds real time maybe?)<Br>
 6. Load your saved game in the Save Game Script Cleaner.<Br>
 7. Remove all references to the mod(s).<Br>
 For the DFW mod the recommended method of doing this is using the "FixScriptInstances" and "Delete all #" features of the Save Game Script Cleaner.<Br>
-You can see all of the DFW scripts by typing "dfw" in the filter box in the top left corner of the Scripts section.<Br>
-8. Reinstall the mod and load the saved game.<Br>
-9. Remember that for DFW the game needs to be saved and loaded once the scripts are initialized for some features to work properly.<Br>
+You can see all of the DFW scripts by typing "dfw" in the filter box in the top left corner of the Scripts section.  Try deleting any leftover dfw scripts using "Delete Selected" as well.<Br>
+8. Open Skyrim and load the game saved from the Save Game Script Cleaner.  Wait 10 - 60 seconds and save the game again under a new save.<Br>
+10. Exit, reinstall the mod, and load the saved game.<Br>
+11. Remember that for DFW the game needs to be saved and loaded once the scripts are initialized for some features to work properly.<Br>
