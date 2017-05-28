@@ -1,3 +1,17 @@
+# Mod Dependencies - Removing
+Recently I had to remove Dawnguard.esm and Dragonborn.esm as master file dependencies for a mod since I do not have them.<Br>
+Here are the steps I took to do so:<Br>
+1. If you do not have them copy Skyrim.esm to Dawnguard.esm and Dragonborn.esm in "Data".<Br>
+2. In TES5Edit right click on the mod and select "Check for Errors".<Br>
+   Investigate any errors marked as "Could not be resolved".<Br>
+   These may indicate the mod actually is dependent on those files.<Br>
+3. Open the Creation Kit.<Br>
+4. Select the "Open Data" button normally used to open a plugin.<Br>
+5. Select the mod's .esp from the list.  The window on the right will show the "Parent Masters".<Br>
+6. Select Dawnguard in the "Parent Masters" list and used Ctrl-Delete to remove it as a Master.<Br>
+7. Repeat this for Dawnguard.<Br>
+If you have the real Dawnguard and Dragonborn master (.esm) files, instead of step 2 you can use
+ the "Apply Script" => "Report Masters" feature of TESVEdit to identify if they are used.<Br>
 # Threading and Mutexes
 I planned to add a set of mutex functions to the Devious Framework (DFW) utility script; however, I have since learned accessing external scripts (i.e. the DFW utility script) behaves more or less like a remote function call, releasing the lock execution of the current thread.<Br>
 More information can be found on the [Papyrus Threading Notes](http://www.creationkit.com/index.php?title=Threading_Notes_(Papyrus)) web page.<Br>
