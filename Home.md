@@ -22,6 +22,7 @@
 **[Code Samples: NPC Disposition](DeviousFramework-Samples#samples-npc-disposition)**<Br>
 **[Code Samples: Outgoing Events](DeviousFramework-Samples#samples-outgoing-events)**<Br>
 **Things I Learned**<Br>
+**[Things I Learned: Mod Dependencies - Removing](Things-I-Learned#mod-dependencies---removing)**<Br>
 **[Things I Learned: Threadding and Mutexes](Things-I-Learned#threading-and-mutexes)**<Br>
 **[Things I Learned: ZaZ Player Slavery](Things-I-Learned#zaz-player-slavery)**<Br>
 **[Things I Learned: ZaZ Animations](Things-I-Learned#zaz-animation-pack---animations)**<Br>
