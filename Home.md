@@ -27,6 +27,7 @@
 **[Things I Learned: ZaZ Player Slavery](Things-I-Learned#zaz-player-slavery)**<Br>
 **[Things I Learned: ZaZ Animations](Things-I-Learned#zaz-animation-pack---animations)**<Br>
 **[Things I Learned: Devious Devices](Things-I-Learned#devious-devices)**<Br>
+**[Things I Learned: Zaz Animation Pack Devices](Things-I-Learned#zaz-animation-pack-devices)**<Br>
 **[Things I Learned: Reporting Quest Variables](Things-I-Learned#reporting-quest-variables)**<Br>
 **[Things I Learned: Making a Clean Save](Things-I-Learned#making-a-clean-save)**<Br>
 
