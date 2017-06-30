@@ -342,6 +342,17 @@ _qZadLibs.EquipDevice(_aPlayer, oInventoryCollar, oRenderedCollar, \
 _qZadLibs.RemoveDevice(_aPlayer, oInventoryGag, oRenderedGag, \
                        _qZadLibs.zad_DeviousGag)
 </Pre>
+# Zaz Animation Pack Devices
+There is still much I don't know about Zaz Animation Pack (zbf) devices but here are a few things I have learned.
+1. Wrist animations are controlled via the "Offset" animation.  At least this seems to be true of NPCs.  At least this seems to be true when worn restraints have the keyword zbfEffectKeepOffsetAnim.<Br>
+2. To force an NPC into a pose with her hands locked behind her, it is not always enough just to wear the restraints.  Make sure the offset pose is also set using:<Br>
+<Pre>
+zbfSlot qZbfActorSlot = zbfBondageShell.GetApi().SlotActor(aActor)
+If (qZbfActorSlot)
+   qZbfActorSlot.SetOffsetAnim("ZapWriOffset01", True)
+EndIf
+</Pre>
+3. The different possible offset (wrist) animations are: {"ZapWriOffset01", "ZapYokeOffset01", "ZapArmbOffset01"}.
 # Reporting Quest Variables
 Sometimes it is necessary to get script and quest variables to mod authors.  This can be a bit of an involved process but it helps diagnose problems greatly.  There are four steps to getting this done:<Br>
 
